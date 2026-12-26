@@ -197,7 +197,7 @@ hint(document.querySelector('.space'),'lay','scroll','Крутіть далі, �
 hint($('field'),'flick','tapk','Клацніть по кулі','Торкніться кулі',[['click',$('flick')]],'low');
 if(!wide.matches){const once=()=>{if(scrollY>innerHeight*1.2){removeEventListener('scroll',once);hint(nav2,'bar','drag','Тягніть, щоб перемотати','Ведіть по шкалі, щоб перемотати',[['pointerdown',nav2]],'bar')}};addEventListener('scroll',once,{passive:true})}
 
-// Слово маркером пишеться, коли заголовок з'явився на екрані
+// Піксельне слово набирається, коли заголовок з'явився на екрані
 if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);document.fonts.ready.then(()=>e.target.firstElementChild.classList.add('on'))}}),{rootMargin:'0px 0px -12% 0px'});
-document.querySelectorAll('h1 em,h2 em').forEach(e=>{const w=document.createElement('span');w.className='wrap';e.classList.add('wr');e.replaceWith(w);w.append(e);io.observe(w)})}
+document.querySelectorAll('h1 em,h2 em').forEach(e=>{const w=document.createElement('span');w.className='wrap';e.classList.add('wr');e.style.setProperty('--n',e.textContent.length);e.replaceWith(w);w.append(e);io.observe(w)})}
 }
