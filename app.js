@@ -3,14 +3,15 @@ const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>`&
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // Таймлайн
-const stages=[['Сценарій','Розбираюся в товарі, шукаю кут подачі й пишу текст. Від вас потрібні сам товар і кілька слів про покупця.'],['Зйомка','Ставлю світло, знімаю себе або вашу людину в кадрі. Крупні плани товару теж на мені.'],['Монтаж','Збираю історію, прибираю все нудне, додаю звук, титри й графіку.'],['Публікація','Оформлюю відео, пишу назву, опис і теги. Вам лишається натиснути одну кнопку.']];
+const stages=[['Сценарій','Розбираюся в товарі, шукаю, чим він зачепить, і пишу текст. Від вас потрібні товар і кілька слів про покупця.'],['Зйомка','Ставлю світло, стаю в кадр сам або знімаю вашу людину. Крупні плани товару теж на мені.'],['Монтаж','Прибираю все нудне, лишаю історію, додаю звук, титри й графіку.'],['Публікація','Роблю обкладинку, пишу назву, опис і теги. Вам лишається натиснути одну кнопку.']];
 $('tabs').innerHTML=stages.map(([t],i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');
 const clips={tv:[9,5,12,7,14,6,11,8,16,12],tg:[14,20,8,26,10,22],ta:[24,31,18,27]};
 const parts=[];
 for(const k in clips){const sum=clips[k].reduce((a,b)=>a+b);let x=0;$(k).innerHTML=clips[k].map(w=>`<i style="flex:${w}"></i>`).join('');[...$(k).children].forEach((e,i)=>{const w=clips[k][i]/sum;parts.push([e,x,w]);x+=w})}
 const sec=document.querySelector('.edit'),stick=sec.querySelector('.stick');let cur=-1,pin=68;
 // Блок закріплюється посередині екрана, а його висота лишається за вмістом
-function fit(){const free=innerHeight-68-stick.offsetHeight;pin=free<0?68+free:68+free/2;stick.style.top=pin+'px'}
+const dock=()=>matchMedia('(hover:none),(max-width:860px)').matches?98:0; // місце під плеєр на телефоні
+function fit(){const free=innerHeight-68-dock()-stick.offsetHeight;pin=free<0?68+free:68+free/2;stick.style.top=pin+'px'}
 function scrub(){
   const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,(pin-r.top)/(r.height-stick.offsetHeight)));
   if(r.bottom<0||r.top>innerHeight)return;
@@ -68,13 +69,15 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(!
 $('shut').onclick=()=>$('box').close();$('box').onclose=()=>$('frame').innerHTML='';$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
 
 // Бриф
-const opts={fType:['Огляд товару','YouTube-канал під ключ','Рекламний ролик','Reels або Shorts','Зйомка мене чи команди'],fWhen:['Якнайшвидше','Цього місяця','Поки дізнаюся ціну']};
+const opts={fType:['Огляд товару','YouTube-канал під ключ','Рекламний ролик','Reels або Shorts','Зйомка мене чи команди'],fWhen:['Поки дізнаюся ціну','Цього місяця','Якнайшвидше']};
 for(const k in opts)$(k).insertAdjacentHTML('beforeend',opts[k].map((o,i)=>`<label class="chip"><input type="radio" id="${k}${i}" name="${k}" value="${o}"${i?'':' checked'}>${o}</label>`).join(''));
 const say={'Якнайшвидше':'Потрібно якнайшвидше.','Цього місяця':'Хочемо зробити цього місяця.','Поки дізнаюся ціну':'Поки хочу дізнатися ціну.'};
 let text='';
 function msg(){const v=k=>document.querySelector(`[name=${k}]:checked`).value,w=$('what').value.trim();
   text=`Привіт, Богдане! Цікавить: ${v('fType')}.${w?` Тема: ${w}.`:''} ${say[v('fWhen')]}`;$('msg').textContent=text;$('send').href='https://t.me/horbyk_b?text='+encodeURIComponent(text)}
 $('bryf').addEventListener('input',msg);msg();
+// Формат, обраний у послугах, одразу стає у бриф
+$('rows').onclick=e=>{const a=e.target.closest('.pick');if(a){document.querySelector(`[name=fType][value="${a.dataset.f}"]`).checked=true;msg()}};
 $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(text)}catch{ok=0;getSelection().selectAllChildren($('msg'))}$('copy').textContent=ok?'Скопійовано':'Текст виділено, скопіюйте';setTimeout(()=>$('copy').textContent='Скопіювати текст',2200)};
 
 // Перемотування: курсор по обкладинці гортає кадри з відео
@@ -121,7 +124,7 @@ $('take').onclick=()=>{const[f,t]=IDEAS[idea];document.querySelector(`[name=fTyp
 // Відео на шари: гортання розводить шари у 3D і збирає назад
 const lsec=$('shary'),lst=lsec.querySelector('.lst'),pile=$('pile'),names=[...$('lnames').children],lys=[...pile.children];
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};let lpin=68,lraf=0;
-function lfit(){const free=innerHeight-68-lst.offsetHeight;lpin=free<0?68+free:68+free/2;lst.style.top=lpin+'px';ldraw()}
+function lfit(){const free=innerHeight-68-dock()-lst.offsetHeight;lpin=free<0?68+free:68+free/2;lst.style.top=lpin+'px';ldraw()}
 function ldraw(){
   lraf=0;const r=lsec.getBoundingClientRect(),p=calm?.5:Math.min(1,Math.max(0,(lpin-r.top)/(r.height-lst.offsetHeight)));
   const o=ease(p/.22)*(1-ease((p-.8)/.18)),on=p>.16&&p<.84&&!calm?Math.min(3,Math.floor((p-.16)/.17)):-1;
@@ -135,7 +138,7 @@ addEventListener('scroll',lask,{passive:true});addEventListener('resize',lfit);c
 if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   const cur=document.createElement('div');cur.id='cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='<div class="af"><i></i><i></i><i></i><i></i><b></b></div><u></u>';document.body.append(cur);
   const af=cur.firstChild,tag=af.lastChild,dot=cur.lastChild,HIT='a,button,label,input,textarea',b={x:0,y:0,w:46,h:46};let mx=0,my=0,tgt=null,craf=0,live=false,text='';
-  const say=t=>t.matches('.card,.reel,.finder')?'▶ Дивитися':t.matches('.cmp input')?'Тягніть':t.id==='flick'?'Щигель':'';
+  const say=t=>t.matches('.card,.reel,.finder')?'▶ Дивитися':t.matches('.cmp input')?'Тягніть':t.id==='flick'?'Щигель':t.matches('.pick')?'У бриф':'';
   function pick(){
     const el=document.elementFromPoint(mx,my),t=el&&el.closest(HIT);tgt=t||null;
     const typing=!!t&&t.matches('input[type=text],textarea');cur.classList.toggle('off',!live||typing||!!document.querySelector('dialog[open]'));
@@ -153,4 +156,44 @@ if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   addEventListener('pointerdown',()=>cur.classList.add('shot'));for(const k of['pointerup','pointercancel'])addEventListener(k,()=>{cur.classList.remove('shot');chase()});
   document.documentElement.addEventListener('pointerleave',()=>{live=false;cur.classList.add('off')});
 }
+
+// Розділи сторінки: на комп'ютері шкала збоку, на телефоні плеєр унизу, по якому можна перемотувати
+const CH=[['top','Старт'],['roboty','Роботи'],['reels','Reels'],['poslugy','Послуги'],['vas','Ви в кадрі'],['proces','Процес'],['shary','За що платите'],['kolir','Колір'],['pro-mene','Про мене'],['pytannia','Питання'],['ideya','Ідея'],['bryf','Замовити']],nav2=$('nav2'),two=n=>String(n).padStart(2,'0');
+nav2.innerHTML=`<div class="now"><button type="button" id="chap" aria-expanded="false" aria-controls="segs"><b id="chN"></b><span id="chT"></span></button><small id="chP" aria-hidden="true"></small></div><div class="segs" id="segs">${CH.map(([i,t],k)=>`<a href="#${i}" style="--k:${k}"><i></i><span><small>${two(k+1)}</small>${t}</span></a>`).join('')}<u></u></div>`;
+const segs=$('segs'),segA=[...segs.querySelectorAll('a')],chEl=CH.map(([i])=>$(i));let starts=[],here=-1,navRaf=0;
+function measure(){const max=document.documentElement.scrollHeight-innerHeight;starts=chEl.map((e,i)=>i?Math.min(max-1,Math.max(0,e.getBoundingClientRect().top+scrollY-innerHeight*.4)):0);starts.push(Math.max(max,1))}
+function paint(){navRaf=0;let i=0;while(i<CH.length-1&&scrollY>=starts[i+1])i++;
+  const f=Math.min(1,Math.max(0,(scrollY-starts[i])/Math.max(1,starts[i+1]-starts[i])));nav2.style.setProperty('--p',(i+f)/CH.length);
+  segA.forEach((a,k)=>a.style.setProperty('--f',k<i?1:k===i?f:0));$('chP').textContent=Math.round((i+f)/CH.length*100)+'%';nav2.classList.toggle('up',scrollY>innerHeight*.35);
+  if(i!==here){here=i;segA.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));$('chN').textContent=two(i+1);$('chT').textContent=CH[i][1]}}
+const navAsk=()=>{if(!navRaf)navRaf=requestAnimationFrame(paint)};addEventListener('scroll',navAsk,{passive:true});
+const navRO=new ResizeObserver(()=>{measure();navAsk()});navRO.observe(document.body);addEventListener('resize',()=>{measure();navAsk()});measure();paint();
+const openCh=v=>{nav2.classList.toggle('open',v);$('chap').setAttribute('aria-expanded',v)};
+$('chap').onclick=()=>openCh(!nav2.classList.contains('open'));document.addEventListener('click',e=>{if(!nav2.contains(e.target))openCh(false)});addEventListener('keydown',e=>{if(e.key==='Escape')openCh(false)});
+// Перемотка пальцем: веду по смужці, сторінка їде за мною
+let drag=false,moved=false,x0=0;const wide=matchMedia('(hover:hover) and (min-width:861px)');
+const seek=x=>{const r=segs.getBoundingClientRect(),q=Math.min(.9999,Math.max(0,(x-r.left)/r.width))*CH.length,i=Math.floor(q);scrollTo({top:starts[i]+(starts[i+1]-starts[i])*(q-i),behavior:'instant'})};
+segs.addEventListener('pointerdown',e=>{if(wide.matches||nav2.classList.contains('open'))return;drag=true;moved=false;x0=e.clientX;segs.setPointerCapture(e.pointerId)});
+segs.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-x0)>6){if(!moved)navigator.vibrate?.(8);moved=true;nav2.classList.add('drag')}if(moved)seek(e.clientX)});
+for(const k of['pointerup','pointercancel'])segs.addEventListener(k,e=>{if(!drag)return;drag=false;nav2.classList.remove('drag');if(!moved&&k==='pointerup')seek(e.clientX);moved=true});
+segs.addEventListener('click',e=>{if(wide.matches)return;if(nav2.classList.contains('open')){if(e.target.closest('a'))openCh(false)}else e.preventDefault()});
+const typing=e=>nav2.classList.toggle('hide',e.type==='focusin'&&e.target.matches('input[type=text]'));document.addEventListener('focusin',typing);document.addEventListener('focusout',typing);
+
+// Підказки: з'являються раз за візит, зникають після першої дії або самі. Для миші й для пальця різні
+const finger=matchMedia('(hover:none)').matches,seenHint=k=>{try{return sessionStorage.getItem('h-'+k)}catch{return null}},keep=k=>{try{sessionStorage.setItem('h-'+k,1)}catch{}};
+let shown=null; // одночасно видно лише одну підказку
+function hint(host,key,kind,mouse,touch,evs,at=''){
+  if(!host||seenHint(key))return;const el=document.createElement('div');el.className=`hint ${finger?'tch':'mse'} ${kind} ${at}`;el.setAttribute('aria-hidden','true');el.innerHTML=`<samp></samp>${finger?touch:mouse}`;host.classList.add('hh');host.append(el);
+  let t1=0,t2=0;const end=()=>{clearTimeout(t1);clearTimeout(t2);el.classList.remove('in');if(shown===el)shown=null;keep(key);io.disconnect();setTimeout(()=>el.remove(),500)};
+  const io=new IntersectionObserver(([e])=>{clearTimeout(t1);if(e.isIntersecting){const go=()=>{if(shown&&shown!==el){t1=setTimeout(go,900);return}shown=el;el.classList.add('in');t2=t2||setTimeout(end,5500)};t1=setTimeout(go,600)}else{el.classList.remove('in');if(shown===el)shown=null}},{rootMargin:at==='bar'?'0px':'-22% 0px -22% 0px'});io.observe(el);
+  for(const[n,o,min]of evs){let c=0;o.addEventListener(n,()=>{if(el.classList.contains('in')&&++c>=(min||1))end()},{passive:true})}
+}
+hint($('tl'),'line','scroll','Крутіть коліщатко, таймлайн поїде','Гортайте, таймлайн поїде',[['scroll',window,40]]);
+hint($('grid').querySelector('.pic'),'cover',finger?'tapk':'drag','Ведіть мишею по обкладинці','Торкніться, щоб увімкнути',[[finger?'click':'pointermove',$('grid'),finger?1:25]]);
+hint($('reels'),'reels','drag','Гортайте стрілками','Свайпніть убік',[['scroll',$('reels').querySelector('.fan'),12]]);
+hint($('rows').children[0],'rows','tapk','Клацніть формат, він піде в бриф','Торкніться формату, він піде в бриф',[['click',$('rows')]],'edge');
+hint(document.querySelector('.cmp'),'cut','drag','Потягніть межу мишею','Ведіть пальцем по кадру',[['input',document.querySelector('.cmp')]],'high');
+hint(document.querySelector('.space'),'lay','scroll','Крутіть далі, шари розлетяться','Гортайте далі, шари розлетяться',[['scroll',window,45]]);
+hint($('field'),'flick','tapk','Клацніть по кулі','Торкніться кулі',[['click',$('flick')]],'low');
+if(!wide.matches){const once=()=>{if(scrollY>innerHeight*1.2){removeEventListener('scroll',once);hint(nav2,'bar','drag','Тягніть, щоб перемотати','Ведіть по шкалі, щоб перемотати',[['pointerdown',nav2]],'bar')}};addEventListener('scroll',once,{passive:true})}
 }

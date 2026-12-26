@@ -12,14 +12,14 @@
 <meta property="og:url" content="https://psig.online/">
 <link rel="icon" href="img/psig.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@500&family=Onest:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Unbounded:wght@700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#roboty">До робіт</a>
 <header>
   <a class="logo" href="#top"><img src="img/psig-mark.png" alt="" width="41" height="54">ПСІГ</a>
-  <nav aria-label="Головне меню"><a href="#proces">Процес</a><a href="#roboty">Роботи</a><a href="#poslugy">Послуги</a><a href="#pro-mene">Про мене</a></nav>
+  <nav aria-label="Головне меню"><a href="#roboty">Роботи</a><a href="#poslugy">Послуги</a><a href="#proces">Процес</a><a href="#pro-mene">Про мене</a><a href="#pytannia">Питання</a></nav>
   <a class="btn dark" href="https://t.me/horbyk_b" target="_blank" rel="noopener">Telegram</a>
 </header>
 
@@ -27,8 +27,8 @@
 <section class="hero">
   <div class="mesh" aria-hidden="true"></div>
   <div class="say">
-    <h1><span><i>Ви даєте товар.</i></span><span><i>Я віддаю</i></span><span><i>готове відео.</i></span></h1>
-    <p>Я Богдан Горбик. Блогер для бізнесу та брендів: пишу сценарій, знімаю, сам стаю в кадр, монтую й оформлюю.</p>
+    <h1><span><i>Ви даєте товар.</i></span><span><i>Я віддаю</i></span><span><i><em>готове відео</em></i></span></h1>
+    <p>Я Богдан Горбик, відеоблогер для бізнесу та брендів. Пишу сценарій, знімаю, стаю в кадр, монтую й оформлюю. Вам лишається опублікувати.</p>
     <div class="acts"><a class="btn dark" href="#bryf">Обговорити відео</a><a class="btn line" href="#roboty">Дивитися роботи</a></div>
   </div>
   <a class="finder" id="heroShot" href="#roboty" aria-label="Дивитися відео">
@@ -37,11 +37,36 @@
   </a>
 </section>
 
-<section class="brands"><h2>Ведучий на&nbsp;каналах</h2><div><a class="keddr" href="https://www.youtube.com/@keddr" target="_blank" rel="noopener"><span><img src="img/keddr.png" alt=""></span>KEDDR</a><a class="kibernetyky" href="https://www.youtube.com/@kibernetiki_com_ua" target="_blank" rel="noopener"><span><img src="img/kibernetyky.png" alt=""></span>Кібернетики</a><a class="wookie" href="https://www.youtube.com/@wookiecomua" target="_blank" rel="noopener"><span><img src="img/wookie.png" alt=""></span>WookieUA</a><a class="citytel" href="https://www.youtube.com/@citytel5280" target="_blank" rel="noopener"><span><img src="img/citytel.png" alt=""></span>Citytel</a></div></section>
+<section class="brands"><h2>Ведучий <em>на каналах</em></h2><div><a class="keddr" href="https://www.youtube.com/@keddr" target="_blank" rel="noopener"><span><img src="img/keddr.png" alt=""></span>KEDDR</a><a class="kibernetyky" href="https://www.youtube.com/@kibernetiki_com_ua" target="_blank" rel="noopener"><span><img src="img/kibernetyky.png" alt=""></span>Кібернетики</a><a class="wookie" href="https://www.youtube.com/@wookiecomua" target="_blank" rel="noopener"><span><img src="img/wookie.png" alt=""></span>WookieUA</a><a class="citytel" href="https://www.youtube.com/@citytel5280" target="_blank" rel="noopener"><span><img src="img/citytel.png" alt=""></span>Citytel</a></div></section>
+
+<section class="works" id="roboty">
+  <div class="top"><div><h2>Понад сотня <em>відео</em></h2><p class="lead">Огляди техніки, гаджетів і речей для дому. Оберіть канал або просто гортайте.</p></div><div class="flt" id="flt" role="group" aria-label="Фільтр робіт"></div></div>
+  <div class="grid" id="grid"></div>
+  <button type="button" class="btn line more" id="more"></button>
+  <div class="reels" id="reels"></div>
+  <div class="ask"><p>Хочете таке саме для свого товару?</p><a class="btn dark" href="#bryf">Обговорити відео</a></div>
+</section>
+
+<section class="serv" id="poslugy">
+  <h2>Що можна <em>замовити</em></h2>
+  <p class="lead">Оберіть формат, і він одразу потрапить у повідомлення для мене.</p>
+  <div class="rows" id="rows">
+    <article><h3>Огляд товару</h3><div><b>Покупець вагається і шукає відео перед покупкою</b><p>Показую товар у роботі й чесно кажу, кому він підійде, а кому ні. Сценарій пишу сам.</p></div><a class="pick" href="#bryf" data-f="Огляд товару" aria-label="Обрати: Огляд товару">Обрати</a></article>
+    <article><h3><span style="white-space:nowrap">YouTube-канал</span> під ключ</h3><div><b>Відео потрібні постійно, а своєї команди немає</b><p>Стаю ведучим вашого каналу. Теми, зйомка, монтаж, графіка, назви, описи й теги теж на мені.</p></div><a class="pick" href="#bryf" data-f="YouTube-канал під ключ" aria-label="Обрати: YouTube-канал під ключ">Обрати</a></article>
+    <article><h3>Рекламний ролик</h3><div><b>Треба зачепити за перші секунди</b><p>Короткий ролик під рекламу. Один товар можу показати як подарунок, як робочий інструмент або як іграшку для гіка.</p></div><a class="pick" href="#bryf" data-f="Рекламний ролик" aria-label="Обрати: Рекламний ролик">Обрати</a></article>
+    <article><h3>Reels і Shorts</h3><div><b>Сторінці бракує живих відео</b><p>Вертикальні відео для соцмереж. Знімаю окремо або роблю з великого огляду.</p></div><a class="pick" href="#bryf" data-f="Reels або Shorts" aria-label="Обрати: Reels і Shorts">Обрати</a></article>
+    <article><h3>Зйомка вас або команди</h3><div><b>Говорити має людина з вашого бізнесу</b><p>У кадрі ви чи ваш експерт. Допоможу з подачею, зніму, змонтую, а за потреби зроблю ретуш.</p></div><a class="pick" href="#bryf" data-f="Зйомка мене чи команди" aria-label="Обрати: Зйомка вас або команди">Обрати</a></article>
+  </div>
+</section>
+
+<section class="you" id="vas">
+  <div class="yt"><h2>У кадрі можете <em>бути ви</em></h2><div><p>Досвід перед камерою не потрібен. Підкажу, як говорити й куди дивитися, зніму, за потреби зроблю ретуш і віддам готовий рілз. Ось як це вийшло в інших.</p><button type="button" class="btn dark" id="me2">Хочу в кадр</button></div></div>
+  <div class="reels" id="youReels"></div>
+</section>
 
 <section class="edit" id="proces">
   <div class="stick">
-    <h2>Гортайте, і відео змонтується</h2>
+    <h2>Гортайте, і відео <em>змонтується</em></h2>
     <div class="desk">
       <div class="mon" id="mon" data-s="0" aria-hidden="true">
         <div class="sc s0"><p class="ln"><b>ГАЧОК</b>Чому цей товар узагалі вартий уваги?</p><p class="ln"><b>ПЛАН 1</b>Розпаковка, крупно, без зайвих слів</p><p class="ln"><b>ПЛАН 2</b>Тест у реальному житті</p><p class="ln"><b>ФІНАЛ</b>Кому брати, а кому ні</p></div>
@@ -58,15 +83,23 @@
   </div>
 </section>
 
-<section class="works" id="roboty">
-  <div class="top"><h2>Роботи</h2><div class="flt" id="flt" role="group" aria-label="Фільтр робіт"></div></div>
-  <div class="grid" id="grid"></div>
-  <button type="button" class="btn line more" id="more"></button>
-  <div class="reels" id="reels"></div>
+<section class="layers" id="shary">
+  <div class="lst">
+    <h2>За що <em>ви платите</em></h2><p class="lead">Одне відео складається з чотирьох шарів роботи. Гортайте, щоб побачити кожен.</p>
+    <div class="lrow">
+      <div class="space"><div class="pile" id="pile">
+        <div class="ly raw"><img src="img/layers.jpg" alt="Кадр з огляду Motorola Edge 70 Max" width="1280" height="720" loading="lazy"></div>
+        <div class="ly col"><img src="img/layers.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+        <div class="ly gfx"><span class="who"><strong>Богдан Горбик</strong>ПСІГ</span><span class="pop">Огляд</span></div>
+        <div class="ly snd"><b style="height:22%"></b><b style="height:40%"></b><b style="height:65%"></b><b style="height:38%"></b><b style="height:80%"></b><b style="height:55%"></b><b style="height:30%"></b><b style="height:72%"></b><b style="height:95%"></b><b style="height:60%"></b><b style="height:34%"></b><b style="height:48%"></b><b style="height:78%"></b><b style="height:42%"></b><b style="height:26%"></b><b style="height:58%"></b><b style="height:88%"></b><b style="height:64%"></b><b style="height:36%"></b><b style="height:50%"></b><b style="height:74%"></b><b style="height:46%"></b><b style="height:28%"></b><b style="height:68%"></b><b style="height:90%"></b><b style="height:52%"></b><b style="height:32%"></b><b style="height:44%"></b><b style="height:62%"></b><b style="height:24%"></b></div>
+      </div></div>
+      <ol id="lnames"><li><strong>Кадр</strong><span>Світло, ракурс і людина, якій вірять</span></li><li><strong>Колір</strong><span>Товар виглядає так, що його хочеться взяти</span></li><li><strong>Графіка</strong><span>Титри й підписи, щоб зрозуміли без звуку</span></li><li><strong>Звук</strong><span>Чистий голос, музика й акценти там, де треба</span></li></ol>
+    </div>
+  </div>
 </section>
 
 <section class="grade" id="kolir">
-  <div><h2>Потягніть, і колір оживе</h2><p>Так кадри змінюються після кольорокорекції.</p></div>
+  <div><h2>Потягніть, і колір <em>оживе</em></h2><p class="lead">Ліворуч кадр до кольорокорекції, праворуч після.</p></div>
   <div class="cmps">
     <div class="cmp big" data-x="36"><img src="img/g-kolonka.jpg" alt="Богдан Горбик тримає колонку HiFuture на плечі" width="1280" height="720" loading="lazy"><img class="raw" src="img/g-kolonka.jpg" alt="" width="1280" height="720" loading="lazy"><i></i><b>Сирий</b><b>Готовий</b><input type="range" min="0" max="100" value="36" aria-label="Межа між сирим і готовим кадром: Богдан Горбик тримає колонку HiFuture на плечі"></div>
     <div class="cmp" data-x="42"><img src="img/g-vulytsia.jpg" alt="Богдан Горбик знімає на телефон скляний фасад" width="1280" height="720" loading="lazy"><img class="raw" src="img/g-vulytsia.jpg" alt="" width="1280" height="720" loading="lazy"><i></i><b>Сирий</b><b>Готовий</b><input type="range" min="0" max="100" value="42" aria-label="Межа між сирим і готовим кадром: Богдан Горбик знімає на телефон скляний фасад"></div>
@@ -76,45 +109,26 @@
   <p class="tiny">Сирі кадри тут відтворено фільтром для прикладу.</p>
 </section>
 
-<section class="serv" id="poslugy">
-  <h2>Що можна замовити</h2>
-  <div class="rows">
-    <article><h3>Огляд товару</h3><p>Повноцінне відео для YouTube, де я в кадрі пояснюю, чим річ хороша і кому вона потрібна. Техніку розбираю сам, сценарій від вас не потрібен.</p></article>
-    <article><h3>YouTube-канал під ключ</h3><p>Стаю постійним блогером вашого каналу. Готую теми, знімаю, монтую, роблю графіку, пишу назви, описи й теги.</p></article>
-    <article><h3>Рекламний ролик</h3><p>Короткі відео під рекламу. Один товар можна показати по-різному: як подарунок, як робочий інструмент або як іграшку для гіка.</p></article>
-    <article><h3>Reels і Shorts</h3><p>Вертикальні відео для соцмереж. Знімаю окремо або роблю з великого огляду.</p></article>
-    <article><h3>Зйомка вас або команди</h3><p>У кадрі ви, ваш експерт чи працівник. Допоможу з подачею, зніму, змонтую, а за потреби зроблю ретуш.</p></article>
-  </div>
-</section>
-<section class="you" id="vas">
-  <div class="yt"><h2>У кадрі можете бути ви</h2><div><p>Не обов’язково знімати мене. Підкажу, як говорити й триматися перед камерою, зніму вас або вашу людину, за потреби зроблю ретуш і змонтую готовий рілз.</p><button type="button" class="btn dark" id="me2">Хочу в кадр</button></div></div>
-  <div class="reels" id="youReels"></div>
-</section>
-
-<section class="layers" id="shary">
-  <div class="lst">
-    <h2>Розберіть моє відео на шари</h2>
-    <div class="lrow">
-      <div class="space"><div class="pile" id="pile">
-        <div class="ly raw"><img src="img/layers.jpg" alt="Кадр з огляду Motorola Edge 70 Max" width="1280" height="720" loading="lazy"></div>
-        <div class="ly col"><img src="img/layers.jpg" alt="" width="1280" height="720" loading="lazy"></div>
-        <div class="ly gfx"><span class="who"><strong>Богдан Горбик</strong>ПСІГ</span><span class="pop">Огляд</span></div>
-        <div class="ly snd"><b style="height:22%"></b><b style="height:40%"></b><b style="height:65%"></b><b style="height:38%"></b><b style="height:80%"></b><b style="height:55%"></b><b style="height:30%"></b><b style="height:72%"></b><b style="height:95%"></b><b style="height:60%"></b><b style="height:34%"></b><b style="height:48%"></b><b style="height:78%"></b><b style="height:42%"></b><b style="height:26%"></b><b style="height:58%"></b><b style="height:88%"></b><b style="height:64%"></b><b style="height:36%"></b><b style="height:50%"></b><b style="height:74%"></b><b style="height:46%"></b><b style="height:28%"></b><b style="height:68%"></b><b style="height:90%"></b><b style="height:52%"></b><b style="height:32%"></b><b style="height:44%"></b><b style="height:62%"></b><b style="height:24%"></b></div>
-      </div></div>
-      <ol id="lnames"><li><strong>Кадр</strong><span>Світло, ракурс і те, що я кажу</span></li><li><strong>Колір</strong><span>Сіра картинка стає живою</span></li><li><strong>Графіка</strong><span>Титри й підписи, щоб зрозуміли навіть без звуку</span></li><li><strong>Звук</strong><span>Чистий голос, музика й акценти</span></li></ol>
-    </div>
-  </div>
-</section>
-
 <section class="me" id="pro-mene">
   <div class="mesh" aria-hidden="true"></div>
-  <div><h2>З глядача в кадр</h2>
-  <p class="big" id="prom">У 2012 році я дивився KEDDR і мріяв стати там ведучим. Тепер я веду там огляди.</p></div>
+  <div><h2>З глядача <em>в кадр</em></h2>
+  <p class="big" id="prom">У 2012 році я дивився KEDDR і мріяв стати там ведучим. Тепер я веду там огляди. Тому добре пам’ятаю, як це, коли дивишся по той бік екрана.</p></div>
   <dl><div><dt>14 років</dt><dd>стільки мені було, коли я захопився відео</dd></div><div><dt>2018</dt><dd>почав знімати на замовлення</dd></div><div><dt>Зараз</dt><dd>веду огляди на чотирьох YouTube-каналах</dd></div></dl>
 </section>
 
+<section class="faq" id="pytannia">
+  <h2>Коротко <em>про головне</em></h2>
+  <div class="qs">
+    <details open><summary>Скільки коштує відео?</summary><p>Залежить від формату, кількості відео і місця зйомки. Напишіть, що за товар і яке відео потрібне, і я назву ціну.</p></details>
+    <details><summary>Що потрібно від мене?</summary><p>Товар і кілька слів про те, хто його купує. Сценарій, зйомку, монтаж і оформлення беру на себе.</p></details>
+    <details><summary>Хто буде в кадрі?</summary><p>Я, ви або людина з вашої команди. Якщо перед камерою незвично, допоможу з подачею.</p></details>
+    <details><summary>А якщо я не знаю, що знімати?</summary><p>Напишіть просто, що у вас за товар, і придумаємо разом. Або дайте щигля трохи нижче: там уже чекають кілька ідей.</p></details>
+    <details><summary>Чи можна з огляду зробити рілзи?</summary><p>Так. Вертикальні відео я роблю з великого огляду або знімаю окремо.</p></details>
+  </div>
+</section>
+
 <section class="idea" id="ideya">
-  <div class="tx"><h2>Немає ідеї? Дайте щигля</h2><p>Клацніть по кулі, і вона виб’є сюжет для вашого відео.</p></div>
+  <div class="tx"><h2>Немає ідеї? <em>Дайте щигля</em></h2><p class="lead">Куля виб’є сюжет для вашого відео. Не сподобався, бийте ще.</p></div>
   <div class="field" id="field">
     <div class="tv" id="tv2"><small id="iF">Огляд товару</small><p id="iT" aria-live="polite">Три причини не купувати цей товар</p></div>
     <button type="button" id="flick" aria-label="Дати щигля й отримати нову ідею"><svg viewBox="800 1000 720 650" fill="none" stroke="currentColor" stroke-width="29" stroke-linecap="round"><g id="hand"><path id="fing" d="M1181 1614H952a33 33 0 0 1 0-67H1174V1083a42 42 0 0 1 84 0V1210"/><rect x="1256" y="1178" width="79" height="338" rx="40"/><rect x="1335" y="1249" width="73" height="273" rx="37"/><rect x="1411" y="1333" width="79" height="193" rx="37"/></g><circle id="hole" cx="945" cy="1301" r="116" stroke-width="21"/></svg><i id="ball"></i></button>
@@ -123,10 +137,10 @@
 </section>
 
 <section class="brief" id="bryf">
-  <div><h2>Що знімаємо?</h2><p>Оберіть кілька слів, і повідомлення для мене складеться саме. Лишиться його надіслати.</p>
+  <div><h2>Розкажіть, <em>що знімаємо</em></h2><p class="lead">Оберіть формат і термін, а повідомлення складеться саме. Надішлете його мені в Telegram, і поговоримо про деталі та ціну.</p>
     <fieldset id="fType"><legend>Формат</legend></fieldset>
-    <fieldset id="fWhen"><legend>Коли</legend></fieldset>
-    <label for="what">Про що відео</label><input id="what" type="text" maxlength="120" placeholder="Наприклад, бездротові навушники">
+    <fieldset id="fWhen"><legend>Наскільки терміново</legend></fieldset>
+    <label for="what">Що за товар або тема</label><input id="what" type="text" maxlength="120" placeholder="Наприклад, бездротові навушники">
   </div>
   <div class="chat"><p class="msg" id="msg"></p>
     <a class="btn dark" id="send" href="https://t.me/horbyk_b" target="_blank" rel="noopener">Відкрити в Telegram</a>
@@ -136,6 +150,7 @@
 </section>
 </main>
 <footer><b>ПСІГ</b><p>Богдан Горбик, відео для бізнесу та брендів. Україна.</p><a href="#top">Нагору</a></footer>
+<nav id="nav2" aria-label="Розділи сторінки"></nav>
 <dialog id="box"><button type="button" class="btn dark" id="shut">Закрити</button><div id="frame"></div></dialog>
 <script src="works.js"></script><script src="app.js"></script>
 </body></html>
