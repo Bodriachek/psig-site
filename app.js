@@ -224,6 +224,13 @@ addEventListener('scroll',()=>{guide.classList.remove('idle');clearTimeout(gIdle
 // На телефоні підказка лежить поверх плеєра: торкнулися його, і вона поступається
 nav2.addEventListener('pointerdown',()=>{if(guide.classList.contains('in')){gOff=PIN.find(([el])=>{const b=el.getBoundingClientRect();return b.top<innerHeight/2&&b.bottom>innerHeight/2})||null;guideAsk()}});
 
+// Шари на першому екрані їдуть за мишкою, а на телефоні за гортанням
+if(!calm){const cam=document.querySelector('.cam');let tx=0,ty=0,x=0,y=0,run=0,seen=true;
+  const step=()=>{x+=(tx-x)*.1;y+=(ty-y)*.1;cam.style.setProperty('--mx',x.toFixed(3));cam.style.setProperty('--my',y.toFixed(3));run=seen&&Math.abs(tx-x)+Math.abs(ty-y)>.004?requestAnimationFrame(step):0},go=()=>{if(!run&&seen)run=requestAnimationFrame(step)};
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting;cam.classList.toggle('off',!seen)}).observe(cam);
+  if(finger)addEventListener('scroll',()=>{if(!seen)return;tx=Math.min(1,scrollY/500);ty=tx*.6;go()},{passive:true});
+  else addEventListener('pointermove',e=>{if(!seen)return;tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;go()},{passive:true})}
+
 // Піксельне слово набирається, коли заголовок з'явився на екрані
 if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);document.fonts.ready.then(()=>e.target.firstElementChild.classList.add('on'))}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('h1 em,h2 em').forEach(e=>{const w=document.createElement('span');w.className='wrap';e.classList.add('wr');e.style.setProperty('--n',e.textContent.length);e.replaceWith(w);w.append(e);io.observe(w)})}
