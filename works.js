@@ -1,4 +1,5 @@
-// Щоб додати роботу: новий рядок сюди та обкладинка img/<id>.jpg
+// Щоб додати роботу: новий рядок сюди та обкладинка img/<id>.jpg і кадри img/s-<id>.jpg
+// role: без нього робота йде у «Веду», "edit" у «Монтую», "shoot" у «Знімаю»
 const WORKS=[
   {"id":"QABZlWkghog","brand":"KEDDR","title":"Телевізор, який можна дивитися будь-де. Огляд Samsung The Movingstyle"},
   {"id":"piOLCNx5DzI","brand":"KEDDR","title":"Цей самокат змінив моє пересування містом — повний огляд електросамокату Proove City Pulse"},
@@ -62,6 +63,7 @@ const WORKS=[
   {"id":"TLTaS4WzRUs","brand":"Кібернетики","title":"Razer BlackShark V2 X | ЗА ЩО 3500 грн БЕЗ батареї і БЕЗ Bluetooth?"},
   {"id":"xwyILj15CJY","brand":"Кібернетики","title":"40000 мАг це НЕ 8 зарядок. Рахуємо чесно + огляд Remzona Exover 40X"},
   {"id":"LPWhgqXuesk","brand":"Кібернетики","title":"Ваш Mac памʼятає все, що ви копіювали. 7 фішок, про які ви не знали"},
+  {"id":"iturYlFXBVE","brand":"WookieUA","title":"Мій S25 вижив тільки завдяки ЦИМ чохлам! ТОП 10 перевірених ЧОХЛІВ для Samsung Galaxy S25"},
   {"id":"dR9FM3zj7D8","brand":"WookieUA","title":"Чохол ArmorStandart G-Case для Oppo A6 Pro"},
   {"id":"0bSc9ZsX0W4","brand":"WookieUA","title":"Чохол ArmorStandart Shade для Samsung Galaxy A27"},
   {"id":"BSXBUDDzp58","brand":"WookieUA","title":"Чохол TORRAS Slimfit (with MagSafe) для iPhone 17 Pro"},
@@ -111,7 +113,59 @@ const WORKS=[
   {"id":"4TER8aQYYZs","brand":"WookieUA","title":"Чохол Spigen (SGP) Ultra Hybrid Neo One (MagFit) для Samsung Galaxy S25 Ultra"},
   {"id":"CM6IexMYKGg","brand":"WookieUA","title":"Чохол Reframe Silicone Holder для Samsung Galaxy S25 Ultra"},
   {"id":"6MHnYF13WQE","brand":"WookieUA","title":"Torras. Захист, що працює. Стиль, що говорить. #5"},
-  {"id":"Ptou1T1fX-k","brand":"WookieUA","title":"Torras. Захист, що працює. Стиль, що говорить. #2"}
+  {"id":"Ptou1T1fX-k","brand":"WookieUA","title":"Torras. Захист, що працює. Стиль, що говорить. #2"},
+  {"id":"hKXfwNmHXMI","brand":"Samsung Experience Store","title":"Galaxy Buds3 FE – Огляд нових навушників Samsung + порівняння з Buds3 Pro!","role":"edit"},
+  {"id":"I0ia5VsP2jQ","brand":"Blackpack","title":"Нова Urban Bag 1.5 - 9 ТОП ЗМІН!!!","role":"edit"},
+  {"id":"yvw7PDAk2SM","brand":"Wander All","title":"Paris With a Toddler: Our 5 Day Itinerary","role":"edit"},
+  {"id":"OQBi4_dGZRo","brand":"It's a Good Trip","title":"Як живуть в селах Баварії? Села світу, Німеччина","role":"edit"},
+  {"id":"pihMegvjkBI","brand":"KEDDR","title":"Огляд OPPO Find N5 — всі кажуть, що він найкращий","role":"edit"},
+  {"id":"qjD27xacdpo","brand":"Samsung Experience Store","title":"Galaxy S25 FE: Чи вдалося Samsung створити ідеальний \"народний флагман\"?","role":"edit"},
+  {"id":"5UXFVTh07ko","brand":"Blackpack","title":"Ці сумки не можуть не сподобатись :) Every Day Pouch, Street Pouch 1.5 та Slim!","role":"edit"},
+  {"id":"LsF3F_FR__U","brand":"Wander All","title":"I Went to Web Summit Lisbon, Here's the Honest Truth","role":"edit"},
+  {"id":"q1NRoFv-44U","brand":"It's a Good Trip","title":"Як живуть в селах Швейцарії? Села світу","role":"edit"},
+  {"id":"reGQHfhCDmo","brand":"KEDDR","title":"Ви радили - я затестив! Круті ліхтарі Fenix: HM50R V2.0, HL45R та MINI-LITE","role":"edit"},
+  {"id":"asPF2V1C3CA","brand":"Samsung Experience Store","title":"Огляд нових Samsung Galaxy Watch8 та Watch8 Classic: Новий дизайн, AI помічник та фішки для здоров'я","role":"edit"},
+  {"id":"z75GxQf65G4","brand":"Blackpack","title":"Мій постійний EDC в новій Blackpack Flex Bag","role":"edit"},
+  {"id":"Gby2w227KUQ","brand":"Wander All","title":"What Did We Get for Free at Web Summit Lisbon 2026?","role":"edit"},
+  {"id":"wv05sr7HvMk","brand":"It's a Good Trip","title":"Це було боляче... 100 км маршрут по Вільнюсу, 2 частина","role":"edit"},
+  {"id":"G1CyraDV2B0","brand":"KEDDR","title":"Найкращий смартфон, який мене вибісив. Огляд Nothing Phone 3a","role":"edit"},
+  {"id":"c7MP7Ayvs_Y","brand":"Samsung Experience Store","title":"Ваш смартфон — це комп'ютер! Все про режим Samsung DeX","role":"edit"},
+  {"id":"crf86gwwXug","brand":"Blackpack","title":"ТОП-3 речі на EDC! Ваші приклади. Ep3","role":"edit"},
+  {"id":"izCK-9JwxC0","brand":"Wander All","title":"Is an Aluminum Carry-On Worth €400? | MVST TREVA Review","role":"edit"},
+  {"id":"jCjbOpXhVlI","brand":"It's a Good Trip","title":"Дуже зручний і практичний слінг Blackpack Flex Bag!","role":"edit"},
+  {"id":"CY0RNMOmnoI","brand":"KEDDR","title":"Знайомство з iPhone 16e. Не те, що очікували...","role":"edit"},
+  {"id":"qi4eNUsC8Zg","brand":"Samsung Experience Store","title":"Огляд One UI 8: Усі нові функції оновлення від Samsung!","role":"edit"},
+  {"id":"k097_mtLrS8","brand":"Blackpack","title":"Blackpack Bravery 2: надійний, практичний, доступний рюкзак!","role":"edit"},
+  {"id":"bctxXulUlDk","brand":"Samsung Experience Store","title":"Як фотографувати вночі? Секрети і поради для ідеальних фото на смартфон!","role":"edit"},
+  {"id":"6xHPNWnqPNc","brand":"Blackpack","title":"ТОП-3 речі на EDC! Ваші приклади. Ep4","role":"edit"},
+  {"id":"J3v6_KHFAKM","brand":"Samsung Experience Store","title":"Огляд Samsung Galaxy XCover7 та Tab Active 5: Захищені гаджети для роботи у важких умовах.","role":"edit"},
+  {"id":"pQ52jAXZeso","brand":"Blackpack","title":"TOP-5 EDC наших підписників! Ep1","role":"edit"},
+  {"id":"ywvS9HM426o","brand":"Samsung Experience Store","title":"Як зняти крутий Reels на смартфон? Покрокова інструкція для ідеального відео","role":"edit"},
+  {"id":"-xIezcS1Fn4","brand":"Blackpack","title":"TOP EDC наших підписників! Ep6","role":"edit"},
+  {"id":"k14Qn1VtsIk","brand":"Samsung Experience Store","title":"Який планшет Samsung обрати у 2025? Повний розбір лінійки Galaxy Tab!","role":"edit"},
+  {"id":"_PYTDNmHMu0","brand":"Samsung Experience Store","title":"Історія смартгодинників Samsung – Вбудовані камери, вигнуті екрани та багато іншого!","role":"edit"},
+  {"id":"rWVBc43RPo4","brand":"Samsung Experience Store","title":"Як вибрати смартфон у 2025 році? 5 головних питань перед покупкою.","role":"edit"},
+  {"id":"D3vsH7U1GVA","brand":"Samsung Experience Store","title":"У що пограти на смартфон чи планшеті в 2025 році? — Топ 3 кращих ігор","role":"edit"},
+  {"id":"YyQaaonAr8A","brand":"Samsung Experience Store","title":"Що замінив смартфон? — Які гаджети залишились у минулому.","role":"edit"},
+  {"id":"35in6xVM98c","brand":"Samsung Experience Store","title":"Корисні фішки та налаштування камер на смартфонах Samsung!","role":"edit"},
+  {"id":"A-ueScOrcWs","brand":"Samsung Experience Store","title":"Galaxy Tab S10 FE та S10 FE+ — Нова альтернатива ноутбукам?","role":"edit"},
+  {"id":"5QyXKXM0Lh0","brand":"Samsung Experience Store","title":"Galaxy Watch Ultra: найкращий смартгодинник для ваших тренувань","role":"edit"},
+  {"id":"ZOvtdEtLAIE","brand":"Samsung Experience Store","title":"Які гаджети потрібні для ефективного навчання?","role":"edit"},
+  {"id":"LqNEh4kUeXY","brand":"Samsung Experience Store","title":"Смартфони Samsung – найкраща інвестиція на роки?","role":"edit"},
+  {"id":"1e2r7-E73oY","brand":"Samsung Experience Store","title":"Огляд One UI 7 – абсолютно новий досвід на вашому Samsung!","role":"edit"},
+  {"id":"4Zto4veRbR0","brand":"Samsung Experience Store","title":"Galaxy Buds3: Навушники які рятують психіку","role":"edit"},
+  {"id":"aPeyDDNY9gw","brand":"Samsung Experience Store","title":"Нові функції Galaxy AI Що вміє штучний інтелект на Samsung?","role":"edit"},
+  {"id":"7QQTy65D3B8","brand":"Samsung Experience Store","title":"Galaxy A56 | A36 | A26 — перший огляд новинок від Samsung","role":"edit"},
+  {"id":"fMIgQj8INqM","brand":"Музичний кліп","title":"Milliart, Wizzid - Тікаймо","role":"shoot","note":"режисура, зйомка й монтаж"},
+  {"id":"Dx5q5Y0l1nQ","brand":"Чорнобиль","title":"CHERNOBYL | ЧОРНОБИЛЬ в 2020 | Sony a7 iii Cinematic","role":"shoot","note":"зйомка й монтаж"},
+  {"id":"J0DqcOFkF9U","brand":"Дизайн інтер’єрів","title":"Как выбрать люстру • Освещение в интерьере • Декоративные светильники","role":"shoot","note":"зйомка й монтаж"},
+  {"id":"1xDv3wwlYy0","brand":"Дитячий канал","title":"ЧЕЛЛЕНДЖ ПОКУПКИ ПО ОДНОМУ ЦВЕТУ | Кто больше ?","role":"shoot","note":"зйомка й монтаж"},
+  {"id":"PCWiKor5fhI","brand":"Чорнобиль","title":"ЧОРНОБИЛЬ 2020 | CHERNOBYL | DJI Mavic Zoom Cinematic","role":"shoot","note":"зйомка й монтаж"},
+  {"id":"07x0-1kSfNU","brand":"Дизайн інтер’єрів","title":"Как визуально увеличить маленькую комнату • Простые правила для увеличения пространства в квартире!","role":"shoot","note":"зйомка й монтаж"},
+  {"id":"Zo07-5o54aU","brand":"Дитячий канал","title":"СЪЕЗД БЛОГЕРОВ \"ХАЙП\" | АКВАПАРК ЗАТОКА","role":"shoot","note":"зйомка й монтаж"},
+  {"id":"rmhS6horuXg","brand":"Дизайн інтер’єрів","title":"Свет в интерьере • Как выбрать освещение в квартиру • Сценарии и температура света • Светодизайн","role":"shoot","note":"зйомка й монтаж"},
+  {"id":"UNJRl4z8c7A","brand":"Дитячий канал","title":"Likee встреча 2020 KYIV","role":"shoot","note":"зйомка й монтаж"},
+  {"id":"0qYRN7fjqXQ","brand":"Дитячий канал","title":"Likee встреча в Одессе 2020 | Прогулка по ДЕРЕБАСОВСКОЙ","role":"shoot","note":"зйомка й монтаж"}
 ];
 const REELS=[
   {url:"https://www.instagram.com/p/Dd_nxL2oVLu/",img:"img/r-Dd_nxL2oVLu.jpg",title:"Рюкзак Bravery 2",brand:"My Blackpack"},
@@ -154,3 +208,20 @@ const YOU=[
   {url:"https://www.instagram.com/reel/DVOaKteim_9/",img:"img/r-DVOaKteim_9.jpg",title:"Більше, ніж окуляри",brand:"Оптика Плюс"}
 ];
 const HERO={img:"img/hero.jpg",alt:"Обкладинка огляду Motorola Edge 70 Max",id:"37d9O-y-jzQ"};
+// Статті для Keddr.com
+const POSTS=[
+  {"title":"Геймерське крісло без міфів: користь чи шкода?","url":"https://keddr.com/reklama/gejmerske-krislo-bez-mifiv-koryst-chy-shkoda/","brand":"Ігри"},
+  {"title":"Steam Deck 2: повернення короля, але вже на стероїдах","url":"https://keddr.com/news/steam-deck-2-povernennya-korolya-ale-vzhe-na-steroyidah/","brand":"Ігри"},
+  {"title":"Trump Mobile T1: золотий смартфон з політичним присмаком","url":"https://keddr.com/news/trump-mobile-t1-zolotyj-smartfon-z-politychnym-prysmakom/","brand":"Смартфони"},
+  {"title":"Android 16: не революція, але апдейт, який хочеться поставити","url":"https://keddr.com/news/android-16-ne-revolyucziya-ale-apdejt-yakyj-hochetsya-postavyty/","brand":"Android"},
+  {"title":"iPadOS 26: багатозадачність, як вона мала бути","url":"https://keddr.com/news/ipados-26-bagatozadachnist-yak-vona-mala-buty/","brand":"Apple"},
+  {"title":"watchOS 26: годинник, який вас краще знає, ніж тренер у залі","url":"https://keddr.com/news/watchos-26-godynnyk-yakyj-vas-krashhe-znaye-nizh-trener-u-zali/","brand":"Apple"},
+  {"title":"MacOS Tahoe: Apple пірнає у скло і штучний інтелект","url":"https://keddr.com/news/macos-tahoe-apple-pirnaye-u-sklo-i-shtuchnyj-intelekt/","brand":"Apple"},
+  {"title":"iOS 26: Apple знову винайшла скло (і трохи iOS)","url":"https://keddr.com/news/ios-26-apple-znovu-vynajshla-sklo-i-trohy-ios/","brand":"Apple"},
+  {"title":"Ранній реліз Android 16: віджети на екрані блокування знову з нами","url":"https://keddr.com/news/rannij-reliz-android-16-vidzhety-na-ekrani-blokuvannya-znovu-z-namy/","brand":"Android"},
+  {"title":"MacBook Air M4: більше ядер, новий колір і AI-функції","url":"https://keddr.com/news/macbook-air-m4-bilshe-yader-novyj-kolir-i-ai-funkcziyi/","brand":"Apple"},
+  {"title":"Nothing показала Phone (3a) та (3a) Pro: бюджетні смартфони з амбіціями флагманів","url":"https://keddr.com/news/nothing-pokazala-phone-3a-ta-3a-pro-byudzhetni-smartfony-z-ambicziyamy-flagmaniv/","brand":"Смартфони"},
+  {"title":"Nothing Phone (3a) та Phone (3a) Pro: доступні флагмани чи новий стандарт середнього сегмента?","url":"https://keddr.com/news/325809/","brand":"Смартфони"},
+  {"title":"Sony відкриває скриньку Пандори: навіщо випускати ексклюзиви PlayStation на ПК","url":"https://keddr.com/news/sony-vidkryvaye-skrynku-pandory-navishho-vypuskaty-eksklyuzyvy-playstation-na-pk/","brand":"Ігри"},
+  {"title":"Facebook видаляє старі трансляції: що робити користувачам?","url":"https://keddr.com/news/facebook-vydalyaye-stari-translyacziyi-shho-robyty-korystuvacham/","brand":"Соцмережі"}
+];

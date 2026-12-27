@@ -13,7 +13,7 @@
 <link rel="icon" href="img/psig.png">
 <link rel="preload" href="fonts/psig-dots.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1ed774c9">
+<link rel="stylesheet" href="style.css?v=df3dd694">
 </head>
 <body>
 <a class="skip" href="#roboty">До робіт</a>
@@ -37,14 +37,16 @@
   </a>
 </section>
 
-<section class="brands"><h2>Ведучий <em>на каналах</em></h2><div><a class="keddr" href="https://www.youtube.com/@keddr" target="_blank" rel="noopener"><span><img src="img/keddr.png" alt=""></span>KEDDR</a><a class="kibernetyky" href="https://www.youtube.com/@kibernetiki_com_ua" target="_blank" rel="noopener"><span><img src="img/kibernetyky.png" alt=""></span>Кібернетики</a><a class="wookie" href="https://www.youtube.com/@wookiecomua" target="_blank" rel="noopener"><span><img src="img/wookie.png" alt=""></span>WookieUA</a><a class="citytel" href="https://www.youtube.com/@citytel5280" target="_blank" rel="noopener"><span><img src="img/citytel.png" alt=""></span>Citytel</a></div></section>
+<section class="brands"><h2>Ведучий <em>на каналах</em></h2><div><a class="keddr" href="https://www.youtube.com/@keddr" target="_blank" rel="noopener"><span><img src="img/keddr.png" alt=""></span>KEDDR</a><a class="kibernetyky" href="https://www.youtube.com/@kibernetiki_com_ua" target="_blank" rel="noopener"><span><img src="img/kibernetyky.png" alt=""></span>Кібернетики</a><a class="wookie" href="https://www.youtube.com/@wookiecomua" target="_blank" rel="noopener"><span><img src="img/wookie.png" alt=""></span>WookieUA</a><a class="citytel" href="https://www.youtube.com/@citytel5280" target="_blank" rel="noopener"><span><img src="img/citytel.png" alt=""></span>Citytel</a></div><p class="also">Також монтував для <b>Samsung Experience Store</b>, <b>Blackpack</b>, <b>Wander All</b> та <b>It’s a Good Trip</b></p></section>
 
 <section class="works" id="roboty">
-  <div class="top"><div><h2>Понад сотня <em>відео</em></h2><p class="lead">Огляди техніки, гаджетів і речей для дому. Оберіть канал або просто гортайте.</p></div><div class="flt" id="flt" role="group" aria-label="Фільтр робіт"></div></div>
+  <h2>Що я <em>роблю</em></h2><p class="lead">Чотири справи, у кожній є приклади. Оберіть, що потрібно вам.</p>
+  <div class="roles" id="roles" role="group" aria-label="Що я роблю"></div>
+  <div class="rbar"><p id="rsay" aria-live="polite"></p><div class="flt" id="flt" role="group" aria-label="Фільтр за каналом"></div></div>
   <div class="grid" id="grid"></div>
   <button type="button" class="btn line more" id="more"></button>
+  <div class="ask"><p id="askT"></p><a class="btn dark" href="#bryf" id="askB"></a></div>
   <div class="reels" id="reels"></div>
-  <div class="ask"><p>Хочете таке саме для свого товару?</p><a class="btn dark" href="#bryf">Обговорити відео</a></div>
 </section>
 
 <section class="serv" id="poslugy">
@@ -56,6 +58,9 @@
     <article><h3>Рекламний ролик</h3><div><b>Треба зачепити за перші секунди</b><p>Короткий ролик під рекламу. Один товар можу показати як подарунок, як робочий інструмент або як іграшку для гіка.</p></div><a class="pick" href="#bryf" data-f="Рекламний ролик" aria-label="Обрати: Рекламний ролик">Обрати</a></article>
     <article><h3>Reels і Shorts</h3><div><b>Сторінці бракує живих відео</b><p>Вертикальні відео для соцмереж. Знімаю окремо або роблю з великого огляду.</p></div><a class="pick" href="#bryf" data-f="Reels або Shorts" aria-label="Обрати: Reels і Shorts">Обрати</a></article>
     <article><h3>Зйомка вас або команди</h3><div><b>Говорити має людина з вашого бізнесу</b><p>У кадрі ви чи ваш експерт. Допоможу з подачею, зніму, змонтую, а за потреби зроблю ретуш.</p></div><a class="pick" href="#bryf" data-f="Зйомка мене чи команди" aria-label="Обрати: Зйомка вас або команди">Обрати</a></article>
+    <article><h3>Монтаж вашого відео</h3><div><b>Відзняли самі, а скласти немає кому</b><p>Надсилаєте матеріал, а назад отримуєте готове відео: темп, звук, титри, графіка.</p></div><a class="pick" href="#bryf" data-f="Монтаж" aria-label="Обрати: Монтаж вашого відео">Обрати</a></article>
+    <article><h3>Зйомка й монтаж</h3><div><b>Є що показати на місці</b><p>Кліп, репортаж, інтер’єр або подія. Приїду, зніму і змонтую.</p></div><a class="pick" href="#bryf" data-f="Зйомка й монтаж" aria-label="Обрати: Зйомка й монтаж">Обрати</a></article>
+    <article><h3>Стаття про техніку</h3><div><b>Треба пояснити товар текстом</b><p>Пишу новини й статті про гаджети людською мовою. Приклади є на Keddr.com.</p></div><a class="pick" href="#bryf" data-f="Стаття" aria-label="Обрати: Стаття про техніку">Обрати</a></article>
   </div>
 </section>
 
@@ -152,5 +157,5 @@
 <footer><b>ПСІГ</b><p>Богдан Горбик, відео для бізнесу та брендів. Україна.</p><a href="#top">Нагору</a></footer>
 <nav id="nav2" aria-label="Розділи сторінки"></nav>
 <dialog id="box"><button type="button" class="btn dark" id="shut">Закрити</button><div id="frame"></div></dialog>
-<script src="works.js?v=1ed774c9"></script><script src="app.js?v=1ed774c9"></script>
+<script src="works.js?v=df3dd694"></script><script src="app.js?v=df3dd694"></script>
 </body></html>

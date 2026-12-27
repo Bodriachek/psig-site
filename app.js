@@ -30,18 +30,30 @@ if(!calm){const t0=performance.now(),z=n=>String(n).padStart(2,'0');setInterval(
 
 // Роботи
 const url=w=>`https://www.youtube.com/watch?v=${w.id}`;
-const groups=['Усі',...new Set(WORKS.map(w=>w.brand))];let sel='Усі',pages=0;
 const chips=(gs,all,on)=>gs.map(g=>`<button type="button" aria-pressed="${g===on}">${esc(g)} <i>${g==='Усі'?all.length:all.filter(w=>w.brand===g).length}</i></button>`).join('');
 const card=(w,i,big)=>`<a class="card${i<big?' xl':''}" href="${url(w)}" data-id="${w.id}" target="_blank" rel="noopener"><span class="pic"><img src="img/${w.id}.jpg" alt="" loading="lazy" width="640" height="360"><i class="fr" data-s="img/s-${w.id}.jpg"></i><i class="ph"></i></span><b>${esc(w.title)}</b><small>${esc(w.brand)}${w.note?', '+esc(w.note):''}</small></a>`;
-// Перший екран: кілька великих карток і два ряди малих, далі по 12. Рахунок такий, щоб останній ряд був без дірок
+// Чотири ролі: спершу людина обирає, що їй треба, і бачить лише кілька прикладів
+const ROLES=[
+  {k:'host',t:'Веду',s:'Огляди під ключ, у кадрі я',say:'Сценарій, зйомка, я в кадрі, монтаж і оформлення. Від вас лише товар.',ask:'Хочете такий огляд свого товару?',btn:'Замовити огляд',f:'Огляд товару'},
+  {k:'edit',t:'Монтую',s:'Відео з вашого матеріалу',say:'Канал знімає сам, а я складаю з цього готове відео.',ask:'Уже відзняли, а скласти нікому?',btn:'Замовити монтаж',f:'Монтаж'},
+  {k:'shoot',t:'Знімаю',s:'Кліпи, репортажі, інтер’єри',say:'Знімаю на місці й сам монтую. У кліпі ще й режисура моя.',ask:'Є що зняти?',btn:'Замовити зйомку',f:'Зйомка й монтаж'},
+  {k:'write',t:'Пишу',s:'Статті про техніку',say:'Новини й статті, які я написав для Keddr.com.',ask:'Потрібен текст про ваш товар?',btn:'Замовити статтю',f:'Стаття'}];
+const inRole=k=>k==='write'?POSTS:WORKS.filter(w=>(w.role||'host')===k);
+const post=p=>`<a class="post" href="${p.url}" target="_blank" rel="noopener"><small>${esc(p.brand)}</small><b>${esc(p.title)}</b></a>`;
+let role=ROLES[0],groups=[],sel='Усі',shownN=0;
+$('roles').innerHTML=ROLES.map(r=>`<button type="button"><b>${r.t}</b><span>${r.s}</span><i>${inRole(r.k).length}</i></button>`).join('');
 function grid(add){
-  const list=WORKS.filter(w=>sel==='Усі'||w.brand===sel),n=list.length,big=n<3?n:n===3?0:[6,4,2][n%3];
-  const from=add?big+6+12*pages:0;if(add)pages++;else pages=0;const to=Math.min(n,big+6+12*pages);
-  const html=list.slice(from,to).map((w,i)=>card(w,from+i,big)).join('');
-  if(add){$('grid').insertAdjacentHTML('beforeend',html);$('grid').children[from].focus({preventScroll:true})}else{$('flt').innerHTML=chips(groups,WORKS,sel);$('grid').innerHTML=html}
-  $('more').hidden=to>=n;$('more').textContent=`Показати ще ${Math.min(12,n-to)}`;
+  const all=inRole(role.k),list=all.filter(w=>sel==='Усі'||w.brand===sel),n=list.length,txt=role.k==='write',big=txt?0:n<3?n:[0,4,2][n%3];
+  // Рахунок такий, щоб останній ряд був без дірок
+  const first=txt?6:innerWidth<=860?4:big?big+3:6,from=add?shownN:0;shownN=Math.min(n,add?from+(innerWidth<=860?8:12):first);
+  const html=list.slice(from,shownN).map((w,i)=>txt?post(w):card(w,from+i,big)).join('');
+  $('grid').classList.toggle('txt',txt);
+  if(add){$('grid').insertAdjacentHTML('beforeend',html);$('grid').children[from].focus({preventScroll:true})}else{groups=['Усі',...new Set(all.map(w=>w.brand))];$('flt').innerHTML=chips(groups,all,sel);$('grid').innerHTML=html}
+  $('more').hidden=shownN>=n;$('more').textContent=`Показати ще, лишилося ${n-shownN}`;
 }
-grid();$('more').onclick=()=>grid(true);
+function pickRole(r){role=r;sel='Усі';[...$('roles').children].forEach((b,i)=>b.setAttribute('aria-pressed',ROLES[i]===r));$('rsay').textContent=r.say;$('askT').textContent=r.ask;$('askB').textContent=r.btn;$('askB').dataset.f=r.f;grid();$('flt').scrollLeft=0}
+pickRole(ROLES[0]);$('more').onclick=()=>grid(true);
+$('roles').onclick=e=>{const b=e.target.closest('button');if(b)pickRole(ROLES[[...$('roles').children].indexOf(b)])};
 $('flt').onclick=e=>{const b=e.target.closest('button');if(b){const i=[...$('flt').children].indexOf(b);sel=groups[i];grid();$('flt').children[i].focus()}};
 
 // Рілзи: стрічка гортається, а картки розкладаються віялом навколо центру
@@ -69,15 +81,15 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(!
 $('shut').onclick=()=>$('box').close();$('box').onclose=()=>$('frame').innerHTML='';$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
 
 // Бриф
-const opts={fType:['Огляд товару','YouTube-канал під ключ','Рекламний ролик','Reels або Shorts','Зйомка мене чи команди'],fWhen:['Поки дізнаюся ціну','Цього місяця','Якнайшвидше']};
+const opts={fType:['Огляд товару','YouTube-канал під ключ','Рекламний ролик','Reels або Shorts','Зйомка мене чи команди','Монтаж','Зйомка й монтаж','Стаття'],fWhen:['Поки дізнаюся ціну','Цього місяця','Якнайшвидше']};
 for(const k in opts)$(k).insertAdjacentHTML('beforeend',opts[k].map((o,i)=>`<label class="chip"><input type="radio" id="${k}${i}" name="${k}" value="${o}"${i?'':' checked'}>${o}</label>`).join(''));
 const say={'Якнайшвидше':'Потрібно якнайшвидше.','Цього місяця':'Хочемо зробити цього місяця.','Поки дізнаюся ціну':'Поки хочу дізнатися ціну.'};
 let text='';
 function msg(){const v=k=>document.querySelector(`[name=${k}]:checked`).value,w=$('what').value.trim();
   text=`Привіт, Богдане! Цікавить: ${v('fType')}.${w?` Тема: ${w}.`:''} ${say[v('fWhen')]}`;$('msg').textContent=text;$('send').href='https://t.me/horbyk_b?text='+encodeURIComponent(text)}
 $('bryf').addEventListener('input',msg);msg();
-// Формат, обраний у послугах, одразу стає у бриф
-$('rows').onclick=e=>{const a=e.target.closest('.pick');if(a){document.querySelector(`[name=fType][value="${a.dataset.f}"]`).checked=true;msg()}};
+// Формат, обраний у послугах чи під роботами, одразу стає у бриф
+$('rows').onclick=$('askB').onclick=e=>{const a=e.target.closest('[data-f]');if(a){document.querySelector(`[name=fType][value="${a.dataset.f}"]`).checked=true;msg()}};
 $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(text)}catch{ok=0;getSelection().selectAllChildren($('msg'))}$('copy').textContent=ok?'Скопійовано':'Текст виділено, скопіюйте';setTimeout(()=>$('copy').textContent='Скопіювати текст',2200)};
 
 // Перемотування: курсор по обкладинці гортає кадри з відео
@@ -184,18 +196,19 @@ const finger=matchMedia('(hover:none)').matches,seenHint=k=>{try{return sessionS
 let shown=null; // одночасно видно лише одну підказку
 function hint(host,key,kind,mouse,touch,evs,at=''){
   if(!host||seenHint(key))return;const el=document.createElement('div');el.className=`hint ${finger?'tch':'mse'} ${kind} ${at}`;el.setAttribute('aria-hidden','true');el.innerHTML=`<samp></samp>${finger?touch:mouse}`;host.classList.add('hh');host.append(el);
-  let t1=0,t2=0;const end=()=>{clearTimeout(t1);clearTimeout(t2);el.classList.remove('in');if(shown===el)shown=null;keep(key);io.disconnect();setTimeout(()=>el.remove(),500)};
-  const io=new IntersectionObserver(([e])=>{clearTimeout(t1);if(e.isIntersecting){const go=()=>{if(shown&&shown!==el){t1=setTimeout(go,900);return}shown=el;el.classList.add('in');t2=t2||setTimeout(end,5500)};t1=setTimeout(go,600)}else{el.classList.remove('in');if(shown===el)shown=null}},{rootMargin:at==='bar'?'0px':'-22% 0px -22% 0px'});io.observe(el);
+  let t1=0,t2=0;let shows=0;const end=late=>{if(late===true&&++shows<2){el.classList.remove('in');if(shown===el)shown=null;return}clearTimeout(t1);clearTimeout(t2);el.classList.remove('in');if(shown===el)shown=null;keep(key);io.disconnect();setTimeout(()=>el.remove(),500)};
+  const io=new IntersectionObserver(([e])=>{clearTimeout(t1);if(e.isIntersecting){const go=()=>{if(shown&&shown!==el){t1=setTimeout(go,900);return}shown=el;el.classList.add('in');clearTimeout(t2);t2=setTimeout(()=>end(true),9000)};t1=setTimeout(go,600)}else{el.classList.remove('in');clearTimeout(t2);if(shown===el)shown=null}},{rootMargin:at==='bar'?'0px':'-22% 0px -22% 0px'});io.observe(el);
   for(const[n,o,min]of evs){let c=0;o.addEventListener(n,()=>{if(el.classList.contains('in')&&++c>=(min||1))end()},{passive:true})}
 }
-hint($('tl'),'line','scroll','Крутіть коліщатко, таймлайн поїде','Гортайте, таймлайн поїде',[['scroll',window,40]]);
-hint($('grid').querySelector('.pic'),'cover',finger?'tapk':'drag','Ведіть мишею по обкладинці','Торкніться, щоб увімкнути',[[finger?'click':'pointermove',$('grid'),finger?1:25]]);
-hint($('reels'),'reels','drag','Гортайте стрілками','Свайпніть убік',[['scroll',$('reels').querySelector('.fan'),12]]);
-hint($('rows').children[0],'rows','tapk','Клацніть формат, він піде в бриф','Торкніться формату, він піде в бриф',[['click',$('rows')]],'edge');
-hint(document.querySelector('.cmp'),'cut','drag','Потягніть межу мишею','Ведіть пальцем по кадру',[['input',document.querySelector('.cmp')]],'high');
-hint(document.querySelector('.space'),'lay','scroll','Крутіть далі, шари розлетяться','Гортайте далі, шари розлетяться',[['scroll',window,45]]);
-hint($('field'),'flick','tapk','Клацніть по кулі','Торкніться кулі',[['click',$('flick')]],'low');
-if(!wide.matches){const once=()=>{if(scrollY>innerHeight*1.2){removeEventListener('scroll',once);hint(nav2,'bar','drag','Тягніть, щоб перемотати','Ведіть по шкалі, щоб перемотати',[['pointerdown',nav2]],'bar')}};addEventListener('scroll',once,{passive:true})}
+hint($('roles'),'roles','tapk','Клацніть, щоб побачити приклади','Торкніться картки',[['click',$('roles')]],'edge');
+hint($('tl'),'line','scroll','Крутіть коліщатко, і відео змонтується','Гортайте повільно',[['scroll',window,60]]);
+hint($('grid').querySelector('.pic'),'cover',finger?'tapk':'drag','Ведіть мишею, щоб побачити кадри','Торкніться, щоб увімкнути',[[finger?'click':'pointermove',$('grid'),finger?1:40]]);
+hint($('reels'),'reels','drag','Гортайте стрілками вгорі','Свайпніть убік',[['scroll',$('reels').querySelector('.fan'),20]]);
+hint($('rows').children[0],'rows','tapk','Клацніть послугу, щоб замовити','Торкніться послуги',[['click',$('rows')]],'edge');
+hint(document.querySelector('.cmp'),'cut','drag','Затисніть і тягніть лінію','Тягніть лінію пальцем',[['input',document.querySelector('.cmp'),6]],'high');
+hint(document.querySelector('.space'),'lay','scroll','Крутіть далі, шари роз’їдуться','Гортайте повільно',[['scroll',window,60]]);
+hint($('field'),'flick','tapk','Клацніть по рожевій кулі','Торкніться рожевої кулі',[['click',$('flick')]],'low');
+if(!wide.matches){const once=()=>{if(here>=8){removeEventListener('scroll',once);hint(nav2,'bar','drag','Тягніть шкалу','Ведіть пальцем по шкалі',[['pointerdown',nav2],['scroll',window,70]],'bar')}};addEventListener('scroll',once,{passive:true})}
 
 // Піксельне слово набирається, коли заголовок з'явився на екрані
 if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);document.fonts.ready.then(()=>e.target.firstElementChild.classList.add('on'))}}),{rootMargin:'0px 0px -12% 0px'});

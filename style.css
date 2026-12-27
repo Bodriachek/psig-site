@@ -203,3 +203,21 @@ dl dt{font:400 clamp(30px,3.2vw,46px)/1.15 "PSIG Dots",Onest,sans-serif!importan
 @media(max-width:560px){h2{font-size:min(8.6vw,36px)}.edit h2,.layers h2{font-size:min(8vw,32px)}}
 @media(max-width:560px) and (max-height:760px){.edit h2,.layers h2{font-size:25px}}
 @media(max-width:560px) and (max-height:700px){.edit h2{font-size:21px}}
+/* Чотири ролі */
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,48px)}
+.roles button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:clamp(130px,12vw,172px);padding:clamp(14px,1.6vw,24px);border:2px solid #1d4a50;border-radius:22px;background:#0a1719;color:#fff;text-align:left;cursor:pointer;font:500 16px/1.35 Onest,sans-serif;transition:background .25s,color .25s,border-color .25s,transform .35s var(--ease)}
+.roles b{font:400 clamp(25px,3vw,44px)/1.1 "PSIG Dots",Onest,sans-serif}.roles i{position:absolute;right:18px;bottom:14px;font:500 14px "Martian Mono",monospace;color:var(--l)}.roles span{padding-right:34px}
+.roles button:hover{border-color:var(--o);transform:translateY(-4px)}.roles [aria-pressed=true]{background:var(--o);border-color:var(--o);color:#000}.roles [aria-pressed=true] i{color:#000}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:18px 40px;margin:24px 0 32px}.rbar p{flex:0 1 25em;font-size:18px;line-height:1.45}.rbar .flt{justify-content:flex-end}
+.grid.txt{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}.post{display:grid;grid-template-columns:8em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 0;border-top:2px solid #1d4a50;text-decoration:none}.post b{font-size:18px;line-height:1.35}.post small{font:500 12px "Martian Mono",monospace;color:var(--l)}.post::after{content:"↗";color:var(--o);font-size:20px}.post:hover b{color:var(--o)}
+.ask{margin-top:clamp(36px,4vw,56px)}.also{grid-column:1/-1;color:#a9bdc0;font-size:17px}.also b{color:#fff;font-weight:500}
+/* Помітніші підказки */
+.hint{padding:14px 24px 14px 18px;gap:14px;background:var(--l);border:0;color:#000;font:700 19px/1.25 Onest,sans-serif;box-shadow:0 6px 32px #000a}.hint.edge{background:var(--l);top:-34px}.hint.low{bottom:-22px}
+.mse samp{width:22px;height:33px;border-color:#000;border-width:2.5px;border-radius:12px}.mse samp::after{left:7px;top:5px;width:4px;height:8px;background:#000}.mse.tapk samp::after{width:8.5px;height:12px;border-radius:9px 0 0 0}.tch samp{width:20px;height:20px;background:#000!important}
+@keyframes tp{0%{box-shadow:0 0 0 0 #000a}70%,100%{box-shadow:0 0 0 13px #0000}}
+@media(max-width:860px){.hint{font-size:17px;padding:12px 20px 12px 14px}.roles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.roles button{min-height:138px}.roles span{padding-right:0;font-size:15px}.roles i{right:14px;bottom:12px}.rbar{display:block}.rbar p{margin-bottom:18px}.rbar .flt{justify-content:flex-start}.grid.txt{grid-template-columns:minmax(0,1fr)}.post{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.post small{grid-column:1/-1}}
+@media(max-width:560px){.rbar .flt{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.rbar .flt button{flex:none}}
+/* Видно без наведення: відео вмикається, повзунок тягнеться */
+.card .pic::before{content:"";position:absolute;z-index:2;left:12px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#000c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 13v18l15-9z' fill='%23fff'/%3E%3C/svg%3E");transition:background-color .2s}.card:hover .pic::before{background-color:var(--l)}
+.cmp i::after{width:66px;height:66px;background:var(--l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 66' fill='none' stroke='%23000' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 22 14 33l11 11M41 22l11 11-11 11M15 33h36'/%3E%3C/svg%3E") center/100% no-repeat}
+.roles .hint.edge{top:-48px}@media(max-width:860px){.roles .hint.edge{top:-36px}}@media(hover:none){.roles button:hover{transform:none}}
