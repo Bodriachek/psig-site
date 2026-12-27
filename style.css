@@ -255,3 +255,4 @@ dl dt{font:400 clamp(30px,3.2vw,46px)/1.15 "PSIG Dots",Onest,sans-serif!importan
 @media(max-width:860px){.cam{margin-inline:auto}.finder .rec,.finder .tc{top:24px;font-size:12px}.finder .rec{left:24px}.finder .tc{right:24px}}
 .finder{aspect-ratio:16/10.5}.mecut img{width:97%;right:0}
 @media(max-width:560px){.finder .rec,.finder .tc{font-size:10.5px}.finder .rec{left:20px}.finder .rec::before{width:9px;height:9px;margin-right:5px}.finder .tc{right:20px}}
+.mecut img{width:99%}
