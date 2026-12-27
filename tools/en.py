@@ -36,7 +36,7 @@ aria-label="Мова"|aria-label="Language"
 Дивитися відео|Watch the video
 Ведучий <em>на каналах</em>|I host <em>these channels</em>
 </span>Кібернетики</a>|</span>Kibernetyky</a>
-Також монтував для <b>Samsung Experience Store</b>, <b>Blackpack</b>, <b>Wander All</b> та <b>It’s a Good Trip</b>|I’ve also edited for <b>Samsung Experience Store</b>, <b>Blackpack</b>, <b>Wander All</b> and <b>It’s a Good Trip</b>
+Також монтував для <b>Blackpack</b>, <b>Wander All</b> та <b>It’s a Good Trip</b>|I’ve also edited for <b>Blackpack</b>, <b>Wander All</b> and <b>It’s a Good Trip</b>
 Що я <em>роблю</em>|What <em>I do</em>
 Чотири справи, у кожній є приклади. Оберіть, що потрібно вам.|Four things, each with examples. Pick the one you need. The videos are mostly in Ukrainian, their titles here are translated.
 aria-label="Що я роблю"|aria-label="What I do"
