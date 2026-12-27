@@ -10,7 +10,7 @@ const parts=[];
 for(const k in clips){const sum=clips[k].reduce((a,b)=>a+b);let x=0;$(k).innerHTML=clips[k].map(w=>`<i style="flex:${w}"></i>`).join('');[...$(k).children].forEach((e,i)=>{const w=clips[k][i]/sum;parts.push([e,x,w]);x+=w})}
 const sec=document.querySelector('.edit'),stick=sec.querySelector('.stick');let cur=-1,pin=68;
 // Блок закріплюється посередині екрана, а його висота лишається за вмістом
-const dock=()=>matchMedia('(hover:none),(max-width:860px)').matches?98:0; // місце під плеєр на телефоні
+const dock=()=>matchMedia('(hover:none),(max-width:860px)').matches?98:92; // місце внизу: плеєр на телефоні, підказка «Гортайте вниз» на комп'ютері
 function fit(){const free=innerHeight-68-dock()-stick.offsetHeight;pin=free<0?68+free:68+free/2;stick.style.top=pin+'px'}
 function scrub(){
   const r=sec.getBoundingClientRect(),p=Math.min(1,Math.max(0,(pin-r.top)/(r.height-stick.offsetHeight)));
@@ -201,14 +201,28 @@ function hint(host,key,kind,mouse,touch,evs,at=''){
   for(const[n,o,min]of evs){let c=0;o.addEventListener(n,()=>{if(el.classList.contains('in')&&++c>=(min||1))end()},{passive:true})}
 }
 hint($('roles'),'roles','tapk','Клацніть, щоб побачити приклади','Торкніться картки',[['click',$('roles')]],'edge');
-hint($('tl'),'line','scroll','Крутіть коліщатко, і відео змонтується','Гортайте повільно',[['scroll',window,60]]);
 hint($('grid').querySelector('.pic'),'cover',finger?'tapk':'drag','Ведіть мишею, щоб побачити кадри','Торкніться, щоб увімкнути',[[finger?'click':'pointermove',$('grid'),finger?1:40]]);
 hint($('reels'),'reels','drag','Гортайте стрілками вгорі','Свайпніть убік',[['scroll',$('reels').querySelector('.fan'),20]]);
 hint($('rows').children[0],'rows','tapk','Клацніть послугу, щоб замовити','Торкніться послуги',[['click',$('rows')]],'edge');
 hint(document.querySelector('.cmp'),'cut','drag','Затисніть і тягніть лінію','Тягніть лінію пальцем',[['input',document.querySelector('.cmp'),6]],'high');
-hint(document.querySelector('.space'),'lay','scroll','Крутіть далі, шари роз’їдуться','Гортайте повільно',[['scroll',window,60]]);
 hint($('field'),'flick','tapk','Клацніть по рожевій кулі','Торкніться рожевої кулі',[['click',$('flick')]],'low');
 if(!wide.matches){const once=()=>{if(here>=8){removeEventListener('scroll',once);hint(nav2,'bar','drag','Тягніть шкалу','Ведіть пальцем по шкалі',[['pointerdown',nav2],['scroll',window,70]],'bar')}};addEventListener('scroll',once,{passive:true})}
+
+// Поки блок закріплений, внизу видно: сторінка не зависла, треба гортати далі
+const guide=document.createElement('div');guide.id='guide';guide.setAttribute('aria-hidden','true');
+guide.innerHTML='<samp></samp><div><b></b><p><i></i><i></i><i></i><i></i></p></div><svg viewBox="0 0 30 44" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l11 10L26 5"/><path d="M4 18l11 10 11-10"/><path d="M4 31l11 10 11-10"/></svg>';document.body.append(guide);
+const gT=guide.querySelector('b'),gB=[...guide.querySelectorAll('i')];let gRaf=0,gIdle=0,gOff=null;
+const PIN=[[sec,stick,()=>pin,stages.map(x=>x[0])],...(calm?[]:[[lsec,lst,()=>lpin,names.map(n=>n.firstElementChild.textContent)]])];
+function guideDraw(){gRaf=0;
+  const hit=PIN.find(([el,box,at])=>{const b=el.getBoundingClientRect();return b.top<at()+innerHeight*.18&&b.bottom>at()+box.offsetHeight+4});
+  if(!hit)gOff=null;const on=!!hit&&gOff!==hit;guide.classList.toggle('in',on);nav2.classList.toggle('under',on);if(!on)return;
+  const[el,box,at,t]=hit,b=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,(at()-b.top)/(b.height-box.offsetHeight))),q=el===lsec?Math.min(1,Math.max(0,(p-.16)/.68)):p,n=Math.min(3,Math.floor(q*4)),txt=p>.94?'Готово! Гортайте далі':`Гортайте вниз<span>${n+1} з 4: ${t[n].toLowerCase()}</span>`;
+  if(gT.dataset.t!==txt){gT.dataset.t=txt;gT.innerHTML=txt}gB.forEach((e,k)=>e.style.setProperty('--f',Math.min(1,Math.max(0,q*4-k))));
+}
+const guideAsk=()=>{if(!gRaf)gRaf=requestAnimationFrame(guideDraw)};
+addEventListener('scroll',()=>{guide.classList.remove('idle');clearTimeout(gIdle);gIdle=setTimeout(()=>guide.classList.add('idle'),900);guideAsk()},{passive:true});addEventListener('resize',guideAsk);guideDraw();
+// На телефоні підказка лежить поверх плеєра: торкнулися його, і вона поступається
+nav2.addEventListener('pointerdown',()=>{if(guide.classList.contains('in')){gOff=PIN.find(([el])=>{const b=el.getBoundingClientRect();return b.top<innerHeight/2&&b.bottom>innerHeight/2})||null;guideAsk()}});
 
 // Піксельне слово набирається, коли заголовок з'явився на екрані
 if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);document.fonts.ready.then(()=>e.target.firstElementChild.classList.add('on'))}}),{rootMargin:'0px 0px -12% 0px'});
