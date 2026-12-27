@@ -279,3 +279,5 @@ dl dt{font:400 clamp(30px,3.2vw,46px)/1.15 "PSIG Dots",Onest,sans-serif!importan
 @keyframes nfl{0%,18%,30%,46%{opacity:0}22%,34%{opacity:.8}40%{opacity:.2}56%,100%{opacity:1}}@keyframes nid{0%,77%,87%,100%{opacity:1}40%{opacity:.86}80%{opacity:.35}82%{opacity:1}84%{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.fig .p{transform:translateX(-3.4%)}.fig .p.b{transform:translateX(-6.2%)}}
 .finder .rec{left:auto;right:30px;top:52px}@media(max-width:860px){.finder .rec{left:auto;right:24px;top:44px}}@media(max-width:560px){.finder .rec{left:auto;right:20px;top:42px}}
+/* Більший REC */
+.finder .rec{font-size:clamp(20px,2vw,28px);line-height:1;top:54px}.finder .rec::before{width:.72em;height:.72em;margin-right:.4em}@media(max-width:860px){.finder .rec{font-size:22px;top:48px}}@media(max-width:560px){.finder .rec{font-size:18px;top:43px}.finder .rec::before{width:.72em;height:.72em;margin-right:.35em}}
