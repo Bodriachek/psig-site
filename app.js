@@ -150,11 +150,11 @@ addEventListener('scroll',lask,{passive:true});addEventListener('resize',lfit);c
 if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   const cur=document.createElement('div');cur.id='cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='<div class="af"><i></i><i></i><i></i><i></i><b></b></div><u></u>';document.body.append(cur);
   const af=cur.firstChild,tag=af.lastChild,dot=cur.lastChild,HIT='a,button,label,input,textarea',b={x:0,y:0,w:46,h:46};let mx=0,my=0,tgt=null,craf=0,live=false,text='';
-  const say=t=>t.matches('.card,.reel,.finder')?'▶ Дивитися':t.matches('.cmp input')?'Тягніть':t.id==='flick'?'Щигель':t.matches('.pick')?'У бриф':'';
+  const say=t=>t.matches('.card,.reel,.vid')?'▶ Дивитися':t.matches('.cmp input')?'Тягніть':t.id==='flick'?'Щигель':t.matches('.pick')?'У бриф':'';
   function pick(){
     const el=document.elementFromPoint(mx,my),t=el&&el.closest(HIT);tgt=t||null;
     const typing=!!t&&t.matches('input[type=text],textarea');cur.classList.toggle('off',!live||typing||!!document.querySelector('dialog[open]'));
-    cur.classList.toggle('lock',!!t);cur.classList.toggle('ink',!!t&&!!t.closest('.me,.chat'));cur.classList.toggle('in',!!t&&t.matches('.card,.reel,.finder'));const n=t?say(t):'';if(n!==text){text=n;if(n)tag.textContent=n;cur.classList.toggle('say',!!n)}
+    cur.classList.toggle('lock',!!t);cur.classList.toggle('ink',!!t&&!!t.closest('.me,.chat'));cur.classList.toggle('in',!!t&&t.matches('.card,.reel,.vid'));const n=t?say(t):'';if(n!==text){text=n;if(n)tag.textContent=n;cur.classList.toggle('say',!!n)}
   }
   function follow(){
     craf=0;pick();let g={x:mx-23,y:my-23,w:46,h:46};

@@ -13,7 +13,7 @@
 <link rel="icon" href="img/psig.png">
 <link rel="preload" href="fonts/psig-dots.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=f684a821">
+<link rel="stylesheet" href="style.css?v=ac458c20">
 <script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('ld','wait')</script>
 </head>
 <body>
@@ -24,7 +24,7 @@ const root=document.documentElement,L=document.getElementById('load');if(!root.c
 const ball=L.querySelector('i'),hand=L.querySelector('.h'),nap=t=>new Promise(r=>setTimeout(r,t)),evs=['pointerdown','wheel','keydown','touchmove'];
 let hurry;const skip=new Promise(r=>hurry=r);evs.forEach(e=>addEventListener(e,hurry,{passive:true}));
 const dom=new Promise(r=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',r):r());
-const ready=dom.then(()=>Promise.all([document.fonts.ready,document.getElementById('heroImg').decode().catch(()=>{})]));
+const ready=dom.then(()=>Promise.all([document.fonts.ready,document.getElementById('mePic').decode().catch(()=>{})]));
 const close=()=>{evs.forEach(e=>removeEventListener(e,hurry));root.classList.remove('ld','wait');L.remove()};
 // Кружок росте з місця, куди долетіла куля, і відкриває сторінку
 const open=(x,y,r0)=>new Promise(done=>{const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),T=650,t0=performance.now();ball.style.opacity=0;L.classList.add('go');root.classList.remove('wait');
@@ -53,10 +53,12 @@ setTimeout(()=>{if(L.isConnected)close()},8000);
     <p>Я Богдан Горбик, відеоблогер для бізнесу та брендів. Пишу сценарій, знімаю, стаю в кадр, монтую й оформлюю. Вам лишається опублікувати.</p>
     <div class="acts"><a class="btn dark" href="#bryf">Обговорити відео</a><a class="btn line" href="#roboty">Дивитися роботи</a></div>
   </div>
-  <a class="finder" id="heroShot" href="#roboty" aria-label="Дивитися відео">
-    <img id="heroImg" alt="" hidden>
-    <b class="rec">REC</b><b class="tc" id="tc">00:00:00:00</b><u></u><u></u><u></u><u></u>
-  </a>
+  <div class="cam">
+    <div class="finder"><b class="rec">REC</b><b class="tc" id="tc">00:00:00:00</b><u></u><u></u><u></u><u></u></div>
+    <div class="mecut"><img id="mePic" src="img/me.webp" width="867" height="726" alt="Богдан Горбик у білій футболці й навушниках" fetchpriority="high"></div>
+    <p class="mename"><strong>Богдан Горбик</strong>у кадрі й за кадром</p>
+    <a class="vid" id="heroShot" href="#roboty" aria-label="Дивитися відео"><img id="heroImg" alt="" hidden></a>
+  </div>
 </section>
 
 <section class="brands"><h2>Ведучий <em>на каналах</em></h2><div><a class="keddr" href="https://www.youtube.com/@keddr" target="_blank" rel="noopener"><span><img src="img/keddr.png" alt=""></span>KEDDR</a><a class="kibernetyky" href="https://www.youtube.com/@kibernetiki_com_ua" target="_blank" rel="noopener"><span><img src="img/kibernetyky.png" alt=""></span>Кібернетики</a><a class="wookie" href="https://www.youtube.com/@wookiecomua" target="_blank" rel="noopener"><span><img src="img/wookie.png" alt=""></span>WookieUA</a><a class="citytel" href="https://www.youtube.com/@citytel5280" target="_blank" rel="noopener"><span><img src="img/citytel.png" alt=""></span>Citytel</a></div><p class="also">Також монтував для <b>Samsung Experience Store</b>, <b>Blackpack</b>, <b>Wander All</b> та <b>It’s a Good Trip</b></p></section>
@@ -179,5 +181,5 @@ setTimeout(()=>{if(L.isConnected)close()},8000);
 <footer><b>ПСІГ</b><p>Богдан Горбик, відео для бізнесу та брендів. Україна.</p><a href="#top">Нагору</a></footer>
 <nav id="nav2" aria-label="Розділи сторінки"></nav>
 <dialog id="box"><button type="button" class="btn dark" id="shut">Закрити</button><div id="frame"></div></dialog>
-<script src="works.js?v=f684a821"></script><script src="app.js?v=f684a821"></script>
+<script src="works.js?v=ac458c20"></script><script src="app.js?v=ac458c20"></script>
 </body></html>
