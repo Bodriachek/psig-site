@@ -268,3 +268,14 @@ dl dt{font:400 clamp(30px,3.2vw,46px)/1.15 "PSIG Dots",Onest,sans-serif!importan
 @keyframes kdr{0%,100%{transform:translate(2.5%,1.6%)}40%{transform:translate(4%,2.6%)}78%{transform:translate(2.8%,1.7%)}80%{transform:translate(7%,1%)}82%{transform:translate(-2%,2.4%)}84%{transform:translate(5.5%,1.4%)}86%{transform:translate(2.5%,1.6%)}}
 .cam.off *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.fig .p{transform:translate(-2.7%,-1.2%)}.fig .k{transform:translate(2.5%,1.6%)}}
+/* Суміш: неон впритул, рожеві рядки розгортки двома групами, чорний силует позаду */
+.fig .p{--c:clamp(8px,.95vw,13px);-webkit-mask:url(img/me-shape.webp) 0 0/100% 100% no-repeat,repeating-linear-gradient(#000 0 calc(var(--c)*.38),#0000 0 var(--c));-webkit-mask-composite:source-in;mask:url(img/me-shape.webp) 0 0/100% 100% no-repeat,repeating-linear-gradient(#000 0 calc(var(--c)*.38),#0000 0 var(--c));mask-composite:intersect}
+.fig .p.b{-webkit-mask-image:url(img/me-shape.webp),repeating-linear-gradient(#0000 0 calc(var(--c)*.5),#000 0 calc(var(--c)*.88),#0000 0 var(--c));mask-image:url(img/me-shape.webp),repeating-linear-gradient(#0000 0 calc(var(--c)*.5),#000 0 calc(var(--c)*.88),#0000 0 var(--c));translate:calc(var(--mx,0)*-15px) 0;animation:pin2 .9s cubic-bezier(.2,1.25,.4,1) both .5s,pdr2 6s 1.4s ease-in-out infinite}
+.fig .p{translate:calc(var(--mx,0)*-8px) 0;animation-name:pin,pdr1}
+.mecut .fig .neon{inset:auto;left:-4.69%;top:-5.68%;width:109.39%;height:auto;animation:fin .8s cubic-bezier(.2,.9,.3,1) both .25s,fbr 3.6s 1.2s ease-in-out infinite alternate,nfl 1.1s .5s both,nid 6s 1.7s infinite}
+@keyframes pin{from{transform:translateX(-75%)}to{transform:translateX(-3.4%)}}@keyframes pin2{from{transform:translateX(-110%)}to{transform:translateX(-6.2%)}}
+@keyframes pdr1{0%,100%{transform:translateX(-3.4%)}40%{transform:translateX(-5%)}78%{transform:translateX(-3.6%)}80%{transform:translateX(5%)}82%{transform:translateX(-10%)}84%{transform:translateX(3%)}86%{transform:translateX(-3.4%)}}
+@keyframes pdr2{0%,100%{transform:translateX(-6.2%)}40%{transform:translateX(-8.6%)}78%{transform:translateX(-6.4%)}80%{transform:translateX(-14%)}82%{transform:translateX(4%)}84%{transform:translateX(-11%)}86%{transform:translateX(-6.2%)}}
+@keyframes nfl{0%,18%,30%,46%{opacity:0}22%,34%{opacity:.8}40%{opacity:.2}56%,100%{opacity:1}}@keyframes nid{0%,77%,87%,100%{opacity:1}40%{opacity:.86}80%{opacity:.35}82%{opacity:1}84%{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.fig .p{transform:translateX(-3.4%)}.fig .p.b{transform:translateX(-6.2%)}}
+.finder .rec{left:auto;right:30px;top:52px}@media(max-width:860px){.finder .rec{left:auto;right:24px;top:44px}}@media(max-width:560px){.finder .rec{left:auto;right:20px;top:42px}}
