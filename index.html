@@ -13,9 +13,31 @@
 <link rel="icon" href="img/psig.png">
 <link rel="preload" href="fonts/psig-dots.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=df3dd694">
+<link rel="stylesheet" href="style.css?v=24130f94">
+<script>if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('ld','wait')</script>
 </head>
 <body>
+<!-- Заставка: рука з логотипа малюється, чекає на перший екран і щиглем відкриває сайт -->
+<div id="load" aria-hidden="true"><div><svg viewBox="800 1000 720 650" fill="none" stroke-width="29" stroke-linecap="round"><g class="h"><path pathLength="1" d="M1181 1614H952a33 33 0 0 1 0-67H1174V1083a42 42 0 0 1 84 0V1210"/><rect pathLength="1" x="1256" y="1178" width="79" height="338" rx="40"/><rect pathLength="1" x="1335" y="1249" width="73" height="273" rx="37"/><rect pathLength="1" x="1411" y="1333" width="79" height="193" rx="37"/></g><circle class="o" pathLength="1" cx="945" cy="1301" r="116" stroke-width="21"/></svg><i></i><p><b>П</b><b>С</b><b>І</b><b>Г</b></p></div></div>
+<script>(()=>{
+const root=document.documentElement,L=document.getElementById('load');if(!root.classList.contains('ld')){L.remove();return}
+const ball=L.querySelector('i'),hand=L.querySelector('.h'),nap=t=>new Promise(r=>setTimeout(r,t)),evs=['pointerdown','wheel','keydown','touchmove'];
+let hurry;const skip=new Promise(r=>hurry=r);evs.forEach(e=>addEventListener(e,hurry,{passive:true}));
+const dom=new Promise(r=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',r):r());
+const ready=dom.then(()=>Promise.all([document.fonts.ready,document.getElementById('heroImg').decode().catch(()=>{})]));
+const close=()=>{evs.forEach(e=>removeEventListener(e,hurry));root.classList.remove('ld','wait');L.remove()};
+// Кружок росте з місця, куди долетіла куля, і відкриває сторінку
+const open=(x,y,r0)=>new Promise(done=>{const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)),T=650,t0=performance.now();ball.style.opacity=0;L.classList.add('go');root.classList.remove('wait');
+  const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/T)),q=p<.5?4*p*p*p:1-(2-2*p)**3/2,hole=R*q,ring=hole+r0+(R*.16)*Math.sin(Math.PI*Math.min(1,q));
+    const at=`circle at ${x}px ${y}px`,m=`radial-gradient(${at},#0000 ${hole}px,#000 ${hole+1}px)`;L.style.webkitMaskImage=L.style.maskImage=m;L.style.background=`radial-gradient(${at},var(--l) ${ring}px,#000 ${ring+1}px)`;p<1?requestAnimationFrame(f):done()};f(t0)});
+(async()=>{try{
+  await Promise.race([Promise.all([nap(950),Promise.race([ready,nap(4000)])]),skip]);
+  L.classList.add('hit');const b=ball.getBoundingClientRect(),x0=b.left+b.width/2,y0=b.top+b.height/2,x=innerWidth/2,y=innerHeight/2,dx=x-x0,dy=y-y0;
+  hand.animate([{transform:'none'},{transform:'translateX(36px) rotate(5deg)',offset:.5},{transform:'translateX(-46px) rotate(-7deg)',offset:.78},{transform:'none'}],{duration:400,easing:'ease-out'});await nap(250);
+  const up=Math.min(innerHeight*.22,190);await ball.animate([...Array(13)].map((_,i)=>{const q=i/12;return{transform:`translate(${dx*q}px,${dy*q-4*up*q*(1-q)}px) scale(${1+q*.4})`}}),{duration:430,easing:'cubic-bezier(.3,.2,.7,.8)',fill:'forwards'}).finished;
+  await open(x,y,b.width*.7)}finally{close()}})();
+setTimeout(()=>{if(L.isConnected)close()},8000);
+})()</script>
 <a class="skip" href="#roboty">До робіт</a>
 <header>
   <a class="logo" href="#top"><img src="img/psig-mark.png" alt="" width="41" height="54">ПСІГ</a>
@@ -157,5 +179,5 @@
 <footer><b>ПСІГ</b><p>Богдан Горбик, відео для бізнесу та брендів. Україна.</p><a href="#top">Нагору</a></footer>
 <nav id="nav2" aria-label="Розділи сторінки"></nav>
 <dialog id="box"><button type="button" class="btn dark" id="shut">Закрити</button><div id="frame"></div></dialog>
-<script src="works.js?v=df3dd694"></script><script src="app.js?v=df3dd694"></script>
+<script src="works.js?v=24130f94"></script><script src="app.js?v=24130f94"></script>
 </body></html>
