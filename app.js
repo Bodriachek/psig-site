@@ -1,9 +1,13 @@
 {
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+// Англійська сторінка (/en/) підключає en/en.js зі словником EN; tr() перекладає рядок, масив або об'єкт
+const dict=typeof EN==='undefined'?null:EN,root=dict?'../':'';
+const tr=x=>!dict?x:typeof x==='string'?dict[x]??x:Array.isArray(x)?x.map(tr):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,tr(v)])):x;
+const ALL=tr('Усі');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // Таймлайн
-const stages=[['Сценарій','Розбираюся в товарі, шукаю, чим він зачепить, і пишу текст. Від вас потрібні товар і кілька слів про покупця.'],['Зйомка','Ставлю світло, стаю в кадр сам або знімаю вашу людину. Крупні плани товару теж на мені.'],['Монтаж','Прибираю все нудне, лишаю історію, додаю звук, титри й графіку.'],['Публікація','Роблю обкладинку, пишу назву, опис і теги. Вам лишається натиснути одну кнопку.']];
+const stages=tr([['Сценарій','Розбираюся в товарі, шукаю, чим він зачепить, і пишу текст. Від вас потрібні товар і кілька слів про покупця.'],['Зйомка','Ставлю світло, стаю в кадр сам або знімаю вашу людину. Крупні плани товару теж на мені.'],['Монтаж','Прибираю все нудне, лишаю історію, додаю звук, титри й графіку.'],['Публікація','Роблю обкладинку, пишу назву, опис і теги. Вам лишається натиснути одну кнопку.']]);
 $('tabs').innerHTML=stages.map(([t],i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');
 const clips={tv:[9,5,12,7,14,6,11,8,16,12],tg:[14,20,8,26,10,22],ta:[24,31,18,27]};
 const parts=[];
@@ -30,42 +34,42 @@ if(!calm){const t0=performance.now(),z=n=>String(n).padStart(2,'0');setInterval(
 
 // Роботи
 const url=w=>`https://www.youtube.com/watch?v=${w.id}`;
-const chips=(gs,all,on)=>gs.map(g=>`<button type="button" aria-pressed="${g===on}">${esc(g)} <i>${g==='Усі'?all.length:all.filter(w=>w.brand===g).length}</i></button>`).join('');
-const card=(w,i,big)=>`<a class="card${i<big?' xl':''}" href="${url(w)}" data-id="${w.id}" target="_blank" rel="noopener"><span class="pic"><img src="img/${w.id}.jpg" alt="" loading="lazy" width="640" height="360"><i class="fr" data-s="img/s-${w.id}.jpg"></i><i class="ph"></i></span><b>${esc(w.title)}</b><small>${esc(w.brand)}${w.note?', '+esc(w.note):''}</small></a>`;
+const chips=(gs,all,on)=>gs.map(g=>`<button type="button" aria-pressed="${g===on}">${esc(g)} <i>${g===ALL?all.length:all.filter(w=>w.brand===g).length}</i></button>`).join('');
+const card=(w,i,big)=>`<a class="card${i<big?' xl':''}" href="${url(w)}" data-id="${w.id}" target="_blank" rel="noopener"><span class="pic"><img src="${root}img/${w.id}.jpg" alt="" loading="lazy" width="640" height="360"><i class="fr" data-s="${root}img/s-${w.id}.jpg"></i><i class="ph"></i></span><b>${esc(w.title)}</b><small>${esc(w.brand)}${w.note?', '+esc(w.note):''}</small></a>`;
 // Чотири ролі: спершу людина обирає, що їй треба, і бачить лише кілька прикладів
-const ROLES=[
+const ROLES=tr([
   {k:'host',t:'Веду',s:'Огляди під ключ, у кадрі я',say:'Сценарій, зйомка, я в кадрі, монтаж і оформлення. Від вас лише товар.',ask:'Хочете такий огляд свого товару?',btn:'Замовити огляд',f:'Огляд товару'},
   {k:'edit',t:'Монтую',s:'Відео з вашого матеріалу',say:'Канал знімає сам, а я складаю з цього готове відео.',ask:'Уже відзняли, а скласти нікому?',btn:'Замовити монтаж',f:'Монтаж'},
   {k:'shoot',t:'Знімаю',s:'Кліпи, репортажі, інтер’єри',say:'Знімаю на місці й сам монтую. У кліпі ще й режисура моя.',ask:'Є що зняти?',btn:'Замовити зйомку',f:'Зйомка й монтаж'},
-  {k:'write',t:'Пишу',s:'Статті про техніку',say:'Новини й статті, які я написав для Keddr.com.',ask:'Потрібен текст про ваш товар?',btn:'Замовити статтю',f:'Стаття'}];
+  {k:'write',t:'Пишу',s:'Статті про техніку',say:'Новини й статті, які я написав для Keddr.com.',ask:'Потрібен текст про ваш товар?',btn:'Замовити статтю',f:'Стаття'}]);
 const inRole=k=>k==='write'?POSTS:WORKS.filter(w=>(w.role||'host')===k);
 const post=p=>`<a class="post" href="${p.url}" target="_blank" rel="noopener"><small>${esc(p.brand)}</small><b>${esc(p.title)}</b></a>`;
-let role=ROLES[0],groups=[],sel='Усі',shownN=0;
+let role=ROLES[0],groups=[],sel=ALL,shownN=0;
 $('roles').innerHTML=ROLES.map(r=>`<button type="button"><b>${r.t}</b><span>${r.s}</span><i>${inRole(r.k).length}</i></button>`).join('');
 function grid(add){
-  const all=inRole(role.k),list=all.filter(w=>sel==='Усі'||w.brand===sel),n=list.length,txt=role.k==='write',big=txt?0:n<3?n:[0,4,2][n%3];
+  const all=inRole(role.k),list=all.filter(w=>sel===ALL||w.brand===sel),n=list.length,txt=role.k==='write',big=txt?0:n<3?n:[0,4,2][n%3];
   // Рахунок такий, щоб останній ряд був без дірок
   const first=txt?6:innerWidth<=860?4:big?big+3:6,from=add?shownN:0;shownN=Math.min(n,add?from+(innerWidth<=860?8:12):first);
   const html=list.slice(from,shownN).map((w,i)=>txt?post(w):card(w,from+i,big)).join('');
   $('grid').classList.toggle('txt',txt);
-  if(add){$('grid').insertAdjacentHTML('beforeend',html);$('grid').children[from].focus({preventScroll:true})}else{groups=['Усі',...new Set(all.map(w=>w.brand))];$('flt').innerHTML=chips(groups,all,sel);$('grid').innerHTML=html}
-  $('more').hidden=shownN>=n;$('more').textContent=`Показати ще, лишилося ${n-shownN}`;
+  if(add){$('grid').insertAdjacentHTML('beforeend',html);$('grid').children[from].focus({preventScroll:true})}else{groups=[ALL,...new Set(all.map(w=>w.brand))];$('flt').innerHTML=chips(groups,all,sel);$('grid').innerHTML=html}
+  $('more').hidden=shownN>=n;$('more').textContent=`${tr('Показати ще, лишилося')} ${n-shownN}`;
 }
-function pickRole(r){role=r;sel='Усі';[...$('roles').children].forEach((b,i)=>b.setAttribute('aria-pressed',ROLES[i]===r));$('rsay').textContent=r.say;$('askT').textContent=r.ask;$('askB').textContent=r.btn;$('askB').dataset.f=r.f;grid();$('flt').scrollLeft=0}
+function pickRole(r){role=r;sel=ALL;[...$('roles').children].forEach((b,i)=>b.setAttribute('aria-pressed',ROLES[i]===r));$('rsay').textContent=r.say;$('askT').textContent=r.ask;$('askB').textContent=r.btn;$('askB').dataset.f=r.f;grid();$('flt').scrollLeft=0}
 pickRole(ROLES[0]);$('more').onclick=()=>grid(true);
 $('roles').onclick=e=>{const b=e.target.closest('button');if(b)pickRole(ROLES[[...$('roles').children].indexOf(b)])};
 $('flt').onclick=e=>{const b=e.target.closest('button');if(b){const i=[...$('flt').children].indexOf(b);sel=groups[i];grid();$('flt').children[i].focus()}};
 
 // Рілзи: стрічка гортається, а картки розкладаються віялом навколо центру
 function fan(box,all,title,filter){
-  const gs=['Усі',...new Set(all.map(r=>r.brand))];let on='Усі';
-  box.innerHTML=`<div class="top">${title?`<h3>${title}</h3>`:''}${filter?'<div class="flt" role="group" aria-label="Фільтр рілзів"></div>':''}<div class="arr"><button type="button" aria-label="Попередні рілзи">←</button><button type="button" aria-label="Наступні рілзи">→</button></div></div><div class="fan" tabindex="-1"></div>`;
+  const gs=[ALL,...new Set(all.map(r=>r.brand))];let on=ALL;
+  box.innerHTML=`<div class="top">${title?`<h3>${title}</h3>`:''}${filter?`<div class="flt" role="group" aria-label="${tr('Фільтр рілзів')}"></div>`:''}<div class="arr"><button type="button" aria-label="${tr('Попередні рілзи')}">←</button><button type="button" aria-label="${tr('Наступні рілзи')}">→</button></div></div><div class="fan" tabindex="-1"></div>`;
   const strip=box.querySelector('.fan'),flt=box.querySelector('.flt'),[prev,next]=box.querySelectorAll('.arr button');let raf=0;
   function lay(){raf=0;const c=strip.scrollLeft+strip.clientWidth/2,k=strip.children,w=k[0].offsetWidth;
     for(const r of k){const d=calm?0:Math.max(-4,Math.min(4,(r.offsetLeft+w/2-c)/w)),a=Math.abs(d);r.style.setProperty('--r',d*3.2+'deg');r.style.setProperty('--y',a*a*5+'px');r.style.setProperty('--s',1.05-a*.045)}
     prev.disabled=strip.scrollLeft<4;next.disabled=strip.scrollLeft+strip.clientWidth>strip.scrollWidth-4}
   const ask=()=>{if(!raf)raf=requestAnimationFrame(lay)},step=()=>strip.children[1]?strip.children[1].offsetLeft-strip.children[0].offsetLeft:200;
-  function fill(){const l=all.filter(r=>on==='Усі'||r.brand===on);if(flt)flt.innerHTML=chips(gs,all,on);
+  function fill(){const l=all.filter(r=>on===ALL||r.brand===on);if(flt)flt.innerHTML=chips(gs,all,on);
     strip.innerHTML=l.map(r=>`<a class="reel" href="${r.url}" target="_blank" rel="noopener"><span><img src="${r.img}" alt="" loading="lazy" width="480" height="853"></span><b>${esc(r.title)}</b><small>${esc(r.brand)}</small></a>`).join('');
     strip.scrollLeft=step()*Math.min(innerWidth>860?3:0,Math.floor((l.length-1)/2));lay()}
   const go=d=>strip.scrollBy({left:d*step()*(innerWidth>860?3:1),behavior:calm?'auto':'smooth'});
@@ -77,20 +81,20 @@ if(HERO){$('heroImg').src=HERO.img;$('heroImg').alt=HERO.alt;$('heroImg').hidden
 
 // Плеєр поверх сторінки; у прев'ю на claude.ai вбудовані сайти заборонені, там лишається посилання
 const embeds=!/claude/.test(location.hostname)&&location.protocol!=='file:';
-document.addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(!a||!embeds||e.ctrlKey||e.metaKey)return;e.preventDefault();$('frame').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen title="Відео"></iframe>`;$('box').showModal()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-id]');if(!a||!embeds||e.ctrlKey||e.metaKey)return;e.preventDefault();$('frame').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.id}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen title="${tr('Відео')}"></iframe>`;$('box').showModal()});
 $('shut').onclick=()=>$('box').close();$('box').onclose=()=>$('frame').innerHTML='';$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
 
 // Бриф
-const opts={fType:['Огляд товару','YouTube-канал під ключ','Рекламний ролик','Reels або Shorts','Зйомка мене чи команди','Монтаж','Зйомка й монтаж','Стаття'],fWhen:['Поки дізнаюся ціну','Цього місяця','Якнайшвидше']};
+const opts=tr({fType:['Огляд товару','YouTube-канал під ключ','Рекламний ролик','Reels або Shorts','Зйомка мене чи команди','Монтаж','Зйомка й монтаж','Стаття'],fWhen:['Поки дізнаюся ціну','Цього місяця','Якнайшвидше']});
 for(const k in opts)$(k).insertAdjacentHTML('beforeend',opts[k].map((o,i)=>`<label class="chip"><input type="radio" id="${k}${i}" name="${k}" value="${o}"${i?'':' checked'}>${o}</label>`).join(''));
-const say={'Якнайшвидше':'Потрібно якнайшвидше.','Цього місяця':'Хочемо зробити цього місяця.','Поки дізнаюся ціну':'Поки хочу дізнатися ціну.'};
+const say=tr(['Поки хочу дізнатися ціну.','Хочемо зробити цього місяця.','Потрібно якнайшвидше.']); // той самий порядок, що й у fWhen
 let text='';
 function msg(){const v=k=>document.querySelector(`[name=${k}]:checked`).value,w=$('what').value.trim();
-  text=`Привіт, Богдане! Цікавить: ${v('fType')}.${w?` Тема: ${w}.`:''} ${say[v('fWhen')]}`;$('msg').textContent=text;$('send').href='https://t.me/horbyk_b?text='+encodeURIComponent(text)}
+  text=`${tr('Привіт, Богдане! Цікавить')}: ${v('fType')}.${w?` ${tr('Тема')}: ${w}.`:''} ${say[opts.fWhen.indexOf(v('fWhen'))]}`;$('msg').textContent=text;$('send').href='https://t.me/horbyk_b?text='+encodeURIComponent(text)}
 $('bryf').addEventListener('input',msg);msg();
 // Формат, обраний у послугах чи під роботами, одразу стає у бриф
 $('rows').onclick=$('askB').onclick=e=>{const a=e.target.closest('[data-f]');if(a){document.querySelector(`[name=fType][value="${a.dataset.f}"]`).checked=true;msg()}};
-$('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(text)}catch{ok=0;getSelection().selectAllChildren($('msg'))}$('copy').textContent=ok?'Скопійовано':'Текст виділено, скопіюйте';setTimeout(()=>$('copy').textContent='Скопіювати текст',2200)};
+$('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(text)}catch{ok=0;getSelection().selectAllChildren($('msg'))}$('copy').textContent=tr(ok?'Скопійовано':'Текст виділено, скопіюйте');setTimeout(()=>$('copy').textContent=tr('Скопіювати текст'),2200)};
 
 // Перемотування: курсор по обкладинці гортає кадри з відео
 function frame(pic,x){const f=pic.querySelector('.fr');if(!f.style.backgroundImage)f.style.backgroundImage=`url(${f.dataset.s})`;f.style.backgroundPosition=`${Math.min(2,Math.floor(x*3))*50}% 0`;pic.querySelector('.ph').style.left=x*100+'%'}
@@ -115,7 +119,7 @@ function read(){const r=prom.getBoundingClientRect(),p=(innerHeight*.85-r.top)/(
 addEventListener('scroll',()=>requestAnimationFrame(read),{passive:true});read();
 
 // Щиголь
-const IDEAS=[['Огляд товару','Три причини не купувати цей товар'],['Reels або Shorts','Розпаковка одним кадром, без жодної склейки'],['Reels або Shorts','Пояснюю товар бабусі за 60 секунд'],['Огляд товару','Один день у місті тільки з цією річчю'],['Рекламний ролик','Подарунок, який нарешті вгадали'],['YouTube-канал під ключ','Найдивніші питання покупців і чесні відповіді'],['YouTube-канал під ключ','Міфи, у які досі вірять ваші покупці'],['Огляд товару','Місяць потому: що зламалося, а що ні'],['Рекламний ролик','Людина все життя робила це неправильно']];
+const IDEAS=tr([['Огляд товару','Три причини не купувати цей товар'],['Reels або Shorts','Розпаковка одним кадром, без жодної склейки'],['Reels або Shorts','Пояснюю товар бабусі за 60 секунд'],['Огляд товару','Один день у місті тільки з цією річчю'],['Рекламний ролик','Подарунок, який нарешті вгадали'],['YouTube-канал під ключ','Найдивніші питання покупців і чесні відповіді'],['YouTube-канал під ключ','Міфи, у які досі вірять ваші покупці'],['Огляд товару','Місяць потому: що зламалося, а що ні'],['Рекламний ролик','Людина все життя робила це неправильно']]);
 let idea=0,fly=false;
 function show(){let n;do n=Math.floor(Math.random()*IDEAS.length);while(n===idea);idea=n;$('iF').textContent=IDEAS[n][0];$('iT').textContent=IDEAS[n][1]}
 $('flick').onclick=async()=>{
@@ -130,7 +134,7 @@ $('flick').onclick=async()=>{
     $('ball').animate([{transform:'scale(0)'},{transform:'scale(1.25)'},{transform:'none'}],{duration:420,easing:'ease-out'});
   }finally{fly=false}
 };
-$('me2').onclick=()=>{document.querySelector('[name=fType][value="Зйомка мене чи команди"]').checked=true;msg();$('bryf').scrollIntoView({behavior:calm?'auto':'smooth'})};
+$('me2').onclick=()=>{document.querySelector(`[name=fType][value="${tr('Зйомка мене чи команди')}"]`).checked=true;msg();$('bryf').scrollIntoView({behavior:calm?'auto':'smooth'})};
 $('take').onclick=()=>{const[f,t]=IDEAS[idea];document.querySelector(`[name=fType][value="${f}"]`).checked=true;$('what').value=t;msg();$('bryf').scrollIntoView({behavior:calm?'auto':'smooth'})};
 
 // Відео на шари: гортання розводить шари у 3D і збирає назад
@@ -150,7 +154,7 @@ addEventListener('scroll',lask,{passive:true});addEventListener('resize',lfit);c
 if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   const cur=document.createElement('div');cur.id='cur';cur.setAttribute('aria-hidden','true');cur.innerHTML='<div class="af"><i></i><i></i><i></i><i></i><b></b></div><u></u>';document.body.append(cur);
   const af=cur.firstChild,tag=af.lastChild,dot=cur.lastChild,HIT='a,button,label,input,textarea',b={x:0,y:0,w:46,h:46};let mx=0,my=0,tgt=null,craf=0,live=false,text='';
-  const say=t=>t.matches('.card,.reel,.vid')?'▶ Дивитися':t.matches('.cmp input')?'Тягніть':t.id==='flick'?'Щигель':t.matches('.pick')?'У бриф':'';
+  const say=t=>tr(t.matches('.card,.reel,.vid')?'▶ Дивитися':t.matches('.cmp input')?'Тягніть':t.id==='flick'?'Щигель':t.matches('.pick')?'У бриф':'');
   function pick(){
     const el=document.elementFromPoint(mx,my),t=el&&el.closest(HIT);tgt=t||null;
     const typing=!!t&&t.matches('input[type=text],textarea');cur.classList.toggle('off',!live||typing||!!document.querySelector('dialog[open]'));
@@ -170,7 +174,7 @@ if(!calm&&matchMedia('(hover:hover) and (pointer:fine)').matches){
 }
 
 // Розділи сторінки: на комп'ютері шкала збоку, на телефоні плеєр унизу, по якому можна перемотувати
-const CH=[['top','Старт'],['roboty','Роботи'],['reels','Reels'],['poslugy','Послуги'],['vas','Ви в кадрі'],['proces','Процес'],['shary','За що платите'],['kolir','Колір'],['pro-mene','Про мене'],['pytannia','Питання'],['ideya','Ідея'],['bryf','Замовити']],nav2=$('nav2'),two=n=>String(n).padStart(2,'0');
+const CH=tr([['top','Старт'],['roboty','Роботи'],['reels','Reels'],['poslugy','Послуги'],['vas','Ви в кадрі'],['proces','Процес'],['shary','За що платите'],['kolir','Колір'],['pro-mene','Про мене'],['pytannia','Питання'],['ideya','Ідея'],['bryf','Замовити']]),nav2=$('nav2'),two=n=>String(n).padStart(2,'0');
 nav2.innerHTML=`<div class="now"><button type="button" id="chap" aria-expanded="false" aria-controls="segs"><b id="chN"></b><span id="chT"></span></button><small id="chP" aria-hidden="true"></small></div><div class="segs" id="segs">${CH.map(([i,t],k)=>`<a href="#${i}" style="--k:${k}"><i></i><span><small>${two(k+1)}</small>${t}</span></a>`).join('')}<u></u></div>`;
 const segs=$('segs'),segA=[...segs.querySelectorAll('a')],chEl=CH.map(([i])=>$(i));let starts=[],here=-1,navRaf=0;
 function measure(){const max=document.documentElement.scrollHeight-innerHeight;starts=chEl.map((e,i)=>i?Math.min(max-1,Math.max(0,e.getBoundingClientRect().top+scrollY-innerHeight*.4)):0);starts.push(Math.max(max,1))}
@@ -195,7 +199,7 @@ const typing=e=>nav2.classList.toggle('hide',e.type==='focusin'&&e.target.matche
 const finger=matchMedia('(hover:none)').matches,seenHint=k=>{try{return sessionStorage.getItem('h-'+k)}catch{return null}},keep=k=>{try{sessionStorage.setItem('h-'+k,1)}catch{}};
 let shown=null; // одночасно видно лише одну підказку
 function hint(host,key,kind,mouse,touch,evs,at=''){
-  if(!host||seenHint(key))return;const el=document.createElement('div');el.className=`hint ${finger?'tch':'mse'} ${kind} ${at}`;el.setAttribute('aria-hidden','true');el.innerHTML=`<samp></samp>${finger?touch:mouse}`;host.classList.add('hh');host.append(el);
+  if(!host||seenHint(key))return;const el=document.createElement('div');el.className=`hint ${finger?'tch':'mse'} ${kind} ${at}`;el.setAttribute('aria-hidden','true');el.innerHTML=`<samp></samp>${tr(finger?touch:mouse)}`;host.classList.add('hh');host.append(el);
   let t1=0,t2=0;let shows=0;const end=late=>{if(late===true&&++shows<2){el.classList.remove('in');if(shown===el)shown=null;return}clearTimeout(t1);clearTimeout(t2);el.classList.remove('in');if(shown===el)shown=null;keep(key);io.disconnect();setTimeout(()=>el.remove(),500)};
   const io=new IntersectionObserver(([e])=>{clearTimeout(t1);if(e.isIntersecting){const go=()=>{if(shown&&shown!==el){t1=setTimeout(go,900);return}shown=el;el.classList.add('in');clearTimeout(t2);t2=setTimeout(()=>end(true),9000)};t1=setTimeout(go,600)}else{el.classList.remove('in');clearTimeout(t2);if(shown===el)shown=null}},{rootMargin:at==='bar'?'0px':'-22% 0px -22% 0px'});io.observe(el);
   for(const[n,o,min]of evs){let c=0;o.addEventListener(n,()=>{if(el.classList.contains('in')&&++c>=(min||1))end()},{passive:true})}
@@ -216,7 +220,7 @@ const PIN=[[sec,stick,()=>pin,stages.map(x=>x[0])],...(calm?[]:[[lsec,lst,()=>lp
 function guideDraw(){gRaf=0;
   const hit=PIN.find(([el,box,at])=>{const b=el.getBoundingClientRect();return b.top<at()+innerHeight*.18&&b.bottom>at()+box.offsetHeight+4});
   if(!hit)gOff=null;const on=!!hit&&gOff!==hit;guide.classList.toggle('in',on);nav2.classList.toggle('under',on);if(!on)return;
-  const[el,box,at,t]=hit,b=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,(at()-b.top)/(b.height-box.offsetHeight))),q=el===lsec?Math.min(1,Math.max(0,(p-.16)/.68)):p,n=Math.min(3,Math.floor(q*4)),txt=p>.94?'Готово! Гортайте далі':`Гортайте вниз<span>${n+1} з 4: ${t[n].toLowerCase()}</span>`;
+  const[el,box,at,t]=hit,b=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,(at()-b.top)/(b.height-box.offsetHeight))),q=el===lsec?Math.min(1,Math.max(0,(p-.16)/.68)):p,n=Math.min(3,Math.floor(q*4)),txt=p>.94?tr('Готово! Гортайте далі'):`${tr('Гортайте вниз')}<span>${n+1} ${tr('з 4')}: ${t[n].toLowerCase()}</span>`;
   if(gT.dataset.t!==txt){gT.dataset.t=txt;gT.innerHTML=txt}gB.forEach((e,k)=>e.style.setProperty('--f',Math.min(1,Math.max(0,q*4-k))));
 }
 const guideAsk=()=>{if(!gRaf)gRaf=requestAnimationFrame(guideDraw)};
@@ -234,4 +238,7 @@ if(!calm){const cam=document.querySelector('.cam');let tx=0,ty=0,x=0,y=0,run=0,s
 // Піксельне слово набирається, коли заголовок з'явився на екрані
 if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);document.fonts.ready.then(()=>e.target.firstElementChild.classList.add('on'))}}),{rootMargin:'0px 0px -12% 0px'});
 document.querySelectorAll('h1 em,h2 em').forEach(e=>{const w=document.createElement('span');w.className='wrap';e.classList.add('wr');e.style.setProperty('--n',e.textContent.length);e.replaceWith(w);w.append(e);io.observe(w)})}
+
+// Мова: перемикач відкриває той самий розділ іншою мовою
+$('lang').addEventListener('click',e=>{const a=e.target.closest('a');if(a)a.hash=a.hasAttribute('aria-current')?'top':CH[Math.max(0,chEl.findLastIndex(x=>x.getBoundingClientRect().top<innerHeight*.4))][0]});
 }

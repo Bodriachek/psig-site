@@ -281,3 +281,6 @@ dl dt{font:400 clamp(30px,3.2vw,46px)/1.15 "PSIG Dots",Onest,sans-serif!importan
 .finder .rec{left:auto;right:30px;top:52px}@media(max-width:860px){.finder .rec{left:auto;right:24px;top:44px}}@media(max-width:560px){.finder .rec{left:auto;right:20px;top:42px}}
 /* Більший REC */
 .finder .rec{font-size:clamp(20px,2vw,28px);line-height:1;top:54px}.finder .rec::before{width:.72em;height:.72em;margin-right:.4em}@media(max-width:860px){.finder .rec{font-size:22px;top:48px}}@media(max-width:560px){.finder .rec{font-size:18px;top:43px}.finder .rec::before{width:.72em;height:.72em;margin-right:.35em}}
+/* Перемикач мови */
+.lang{display:flex;flex:none;border:2px solid #1d4a50;border-radius:99px;padding:2px}.lang a{display:grid;place-items:center;min-width:44px;min-height:36px;padding:0 9px;border-radius:99px;font:500 13px "Martian Mono",monospace;text-decoration:none;color:#a9bdc0;transition:color .2s,background .2s}.lang a:hover{color:#fff}.lang a[aria-current]{background:var(--o);color:#000}
+@media(max-width:480px){header{gap:10px}.lang a{min-width:38px;padding:0 6px;font-size:12px}header .btn{padding:6px 14px;font-size:15px}}
